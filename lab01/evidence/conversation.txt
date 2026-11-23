@@ -1,0 +1,16 @@
+Model: groq/openai/gpt-oss-20b
+
+You: Hi, I'm Kwame, a Level 100 student.
+Bot: Hi Kwame! How can I help you today?
+
+You: Where is the Department Office and when is it open?
+Bot: The Department Office is in Room 105 on the Ground Floor of the CS Block. It’s open Monday‑Friday from 8:30 am to 4:30 pm.
+
+You: Who should I see for academic advising at my level?
+Bot: For Level 100 academic advising, see Dr. Esi Asante in Room 210, CS Block. Her office hours are Tuesdays and Thursdays from 10:00 am to 12:00 noon.
+
+You: When are her office hours, and which room was that again?
+Bot: Her office hours are Tuesdays and Thursdays from 10:00 am to 12:00 noon, and she’s in Room 210 on the CS Block.
+
+You: Thanks! Can you remind me of my name and level?
+Bot: You’re Kwame, a Level 100 student.

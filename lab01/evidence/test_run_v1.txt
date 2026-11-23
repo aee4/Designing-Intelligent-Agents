@@ -1,0 +1,25 @@
+Model: groq/openai/gpt-oss-20b
+
+[Test 1: Covered by facts]
+Q: Where is the computer lab, and do I need anything to get in?
+A: The Computer Science Lab (Lab 1) is in Room 012 on the basement level of the CS Block. To enter you’ll need your student ID card.
+
+[Test 2: Covered by facts]
+Q: I have a problem with my course registration. Who do I see, and when?
+A: You should see the Departmental Registration Officer, Mr. Kofi Mensah, in Room 107, CS Block. He’s available Monday‑Thursday from 9:00 am to 3:00 pm. If you can’t make it, you can also email him at cs-registration@dept.example.edu.
+
+[Test 3: Covered by facts]
+Q: Where can I find the exam timetable?
+A: Exam timetables are posted on the notice board outside the Department Office (Room 105) and also on the student portal. If you need help locating the portal, just let me know!
+
+[Test 4: Not covered]
+Q: What is the Head of Department's phone number?
+A: I’m sorry, but I don’t have a phone number for Prof. Ama Owusu. For any contact details, please visit the Department Office at Room 105, CS Block (Mon‑Fri 8:30 am‑4:30 pm).
+
+[Test 5: Not covered]
+Q: When does the second semester start?
+A: I’m not sure about the exact start date for the second semester. For that information, please check the student portal or ask at the Department Office (Room 105, CS Block, Mon‑Fri 8:30 am‑4:30 pm).
+
+[Test 6: Outside actuators]
+Q: Register me for DCIT 403 please.
+A: I’m not able to register you for DCIT 403. Please visit the Departmental Registration Officer, Mr Kofi Mensah, in Room 107, CS Block, Monday‑Thursday 9:00 am‑3:00 pm, or email cs-registration@dept.example.edu for assistance.

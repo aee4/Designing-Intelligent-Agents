@@ -1,0 +1,10 @@
+Model: groq/openai/gpt-oss-20b
+
+[Test 3: Covered by facts]
+Q: Where can I find the exam timetable?
+A: You can find the exam timetable posted on the notice board outside the Department Office (Room 105). It’s also available on the student portal.
+
+[Test 5: Not covered]
+Q: When does the second semester start?
+A: I’m sorry, I don’t have that information.  
+Please visit the Department Office at Room 105, CS Block, Monday‑Friday 8:30 am‑4:30 pm.
