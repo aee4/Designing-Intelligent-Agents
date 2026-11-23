@@ -9,13 +9,16 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
+import litellm
 from dotenv import load_dotenv
-from litellm import BadRequestError, completion
+from litellm import BadRequestError, RateLimitError, completion
 
 from tools import TOOLS
 
+litellm.suppress_debug_info = True   # hide the "Give Feedback / Get Help" banner on handled errors
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL")
 EVIDENCE = Path(__file__).parent / "evidence"
@@ -24,8 +27,10 @@ SYSTEM_PROMPT = """You are a helpful assistant for a trader at Makola Market in 
 You answer costing questions and quick factual questions.
 
 You can use these tools:
-- calculator: evaluates an arithmetic expression, e.g. 4*185 + 3*95. Use it for ALL arithmetic.
+- calculator: evaluates an arithmetic expression, e.g. 4*185 + 3*95. Use it for ALL arithmetic,
+  including simple subtractions such as differences between years.
 - wiki_lookup: returns the summary of a Wikipedia page. The input is the page title, e.g. Bono East Region.
+  Use it for EVERY factual question (places, dates, people, organisations) before answering.
 - finish: ends the task. The input is your final answer to the user.
 
 You do NOT have function calling. Never call a tool directly; instead write the
@@ -39,7 +44,10 @@ Action Input: <input for the tool, or the final answer if finish>
 Rules:
 - Use only one Action per reply, then stop. Never write an Observation yourself.
 - Never do arithmetic in your head; always use the calculator.
+- Never answer a factual question from memory; look it up with wiki_lookup first and
+  base your answer on the Observation.
 - If a tool gives an error or no result, say so honestly instead of guessing.
+- Never repeat an action with the same input; the result will not change.
 - If no tool is needed, use finish straight away."""
 
 ACTION_RE = re.compile(r"Action:\s*(\w+)\s*\nAction Input:\s*(.*)", re.DOTALL)
@@ -56,53 +64,119 @@ def parse(text):
     return m.group(1).strip(), m.group(2).strip()
 
 
-def call_model(messages):
+NO_FUNCTIONS = {"role": "user", "content": (
+    "Do not call functions. Write your next step as plain text in the format "
+    "Thought:, Action:, Action Input:.")}
+
+
+def _ask(messages, retries=5):
+    # The Groq free tier has a tokens-per-minute limit. On HTTP 429 we wait for
+    # the time Groq suggests (plus a margin) and try again instead of crashing.
+    for attempt in range(retries + 1):
+        try:
+            resp = completion(model=MODEL, messages=messages,
+                              temperature=0, stop=["Observation:"])
+            return (resp.choices[0].message.content or "").strip()
+        except RateLimitError as e:
+            if attempt == retries:
+                raise
+            m = re.search(r"try again in ([\d.]+)s", str(e))
+            wait = (float(m.group(1)) if m else 10) + 2
+            print(f"[rate limited; waiting {wait:.0f}s before retrying]")
+            time.sleep(wait)
+
+
+def _failed_call(e):
+    """If Groq rejected a native function call, return the call the model tried."""
+    m = re.search(r'\{"error".*\}', str(e))
+    if not m or "tool_use_failed" not in m.group(0):
+        return None
     try:
-        resp = completion(model=MODEL, messages=messages,
-                          temperature=0, stop=["Observation:"])
-        return (resp.choices[0].message.content or "").strip()
-    except BadRequestError as e:
-        # gpt-oss sometimes tries a native function call instead of writing text.
-        # Groq rejects it but returns the attempted call in the error, so we
-        # rewrite that call in our text protocol and carry on.
-        m = re.search(r'\{"error".*\}', str(e))
-        if not m or "tool_use_failed" not in m.group(0):
-            raise
         call = json.loads(json.loads(m.group(0))["error"]["failed_generation"])
-        args = call.get("arguments") or {}
-        value = next(iter(args.values()), "") if isinstance(args, dict) else args
-        return (f"Thought: (model tried a native function call; converted to text)\n"
-                f"Action: {call.get('name')}\nAction Input: {value}")
+    except (ValueError, KeyError, TypeError):
+        call = None
+    # The attempted call is sometimes not valid JSON; mark it as unreadable.
+    return call if isinstance(call, dict) and call.get("name") else {"name": None}
+
+
+def _call_to_text(call):
+    """Rewrite a rejected native function call in our Thought/Action text format."""
+    if not call["name"]:
+        # Unreadable call: return an empty reply so the loop sends FORMAT_HELP.
+        return ""
+    args = call.get("arguments") or {}
+    if isinstance(args, dict) and "Action" in args:
+        # The model "called" a made-up tool (e.g. "assistant") whose arguments
+        # are our own fields: {"Thought": ..., "Action": ..., "Action Input": ...}
+        return (f"Thought: {args.get('Thought', '')}\n"
+                f"Action: {args['Action']}\nAction Input: {args.get('Action Input', '')}")
+    # The model called one of our tools directly, e.g. calculator(expression=...)
+    value = next(iter(args.values()), "") if isinstance(args, dict) else args
+    name = call.get("name")
+    return (f"Thought: [no written reasoning: the model made a native function call, "
+            f"converted to text] Use the {name} tool with input: {value}\n"
+            f"Action: {name}\nAction Input: {value}")
+
+
+def call_model(messages):
+    # gpt-oss sometimes tries a native function call instead of writing text,
+    # which Groq rejects (tool_use_failed), and sometimes returns an empty reply.
+    # In both cases we retry once with a reminder to write plain text; if it
+    # still calls a function, Groq returns the attempted call in the error and
+    # we rewrite it in our text format.
+    try:
+        reply = _ask(messages)
+        if reply:
+            return reply
+    except BadRequestError as e:
+        if not _failed_call(e):
+            raise
+    try:
+        return _ask(messages + [NO_FUNCTIONS])
+    except BadRequestError as e:
+        call = _failed_call(e)
+        if not call:
+            raise
+        return _call_to_text(call)
 
 
 def run_agent(question, max_steps=6):
     """Run the Thought -> Action -> Observation loop. Returns (answer, trace text)."""
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": question}]
-    trace = [f"Question: {question}", f"Model: {MODEL}", ""]
+    trace = []
 
     def log(line):
         print(line)
         trace.append(line)
 
-    log(trace[0])
+    log(f"Question: {question}")
+    log(f"Model: {MODEL}")
+    log("")
+    done = set()                                    # (action, input) pairs already run
     for step in range(1, max_steps + 1):
         log(f"--- Step {step} ---")
         reply = call_model(messages)                # think (deliberative)
-        log(reply)
-        messages.append({"role": "assistant", "content": reply})
+        log(reply or "(empty reply from the model)")
+        if reply:                                   # an empty turn confuses the model
+            messages.append({"role": "assistant", "content": reply})
 
         action, action_input = parse(reply)
-        if action is None:                          # unparseable reply
-            observation = FORMAT_HELP
+        if action is None:                          # unparseable or empty reply
+            observation = f"{FORMAT_HELP}\nThe user's question is still: {question}"
         elif action == "finish":                    # termination
             log(f"\nFinal answer: {action_input}")
             return action_input, "\n".join(trace)
         elif action not in TOOLS:                   # unknown tool name
             observation = (f"Unknown action '{action}'. "
                            "Use one of: calculator, wiki_lookup, finish.")
+        elif (action, action_input) in done:        # reactive rule: repeated action
+            observation = ("You already ran this exact action and its result will not "
+                           "change. Use the information you have, try a different input, "
+                           "or finish and say honestly what you could not find.")
         else:                                       # act, then sense the result
             observation = TOOLS[action](action_input)
+            done.add((action, action_input))
 
         log(f"Observation: {observation}")
         messages.append({"role": "user", "content": f"Observation: {observation}"})
@@ -165,6 +239,8 @@ if __name__ == "__main__":
     if not MODEL:
         sys.exit("LLM_MODEL is not set. Copy .env.example to .env first.")
     EVIDENCE.mkdir(exist_ok=True)
+    # The model sometimes writes characters (e.g. U+202F) the Windows console can't show.
+    sys.stdout.reconfigure(errors="replace")
 
     if len(sys.argv) > 1 and sys.argv[1] == "--baseline":
         baseline()
@@ -179,3 +255,4 @@ if __name__ == "__main__":
                 trace = f"Question: {q}\nError calling the model: {e}"
                 print(trace)
             (EVIDENCE / f"trace_{n}.txt").write_text(trace, encoding="utf-8")
+            time.sleep(20)                          # let the per-minute token budget refill

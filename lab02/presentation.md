@@ -65,6 +65,11 @@ The loop never crashes. It handles:
 - **An unknown tool name:** sends back "Unknown action, use calculator, wiki_lookup or finish".
 - **A Wikipedia page that doesn't exist:** the tool returns "No Wikipedia page found".
 - **A runaway loop:** stops at `max_steps` with a clear message.
+- **The same action twice:** instead of re-running it, the loop replies "you already ran this
+  exact action; try a different input or finish honestly".
+- **An empty reply:** retried once with a "write plain text" reminder; if it is still empty,
+  it is not added to the history, and the corrective Observation repeats the user's question.
+- **Groq rate limits (HTTP 429):** waits the time Groq suggests, then retries.
 
 ## 6. Baseline vs ReAct (30 sec)
 
@@ -87,13 +92,27 @@ The loop never crashes. It handles:
   `Action: <tool>` / `Action Input: <value>` and the loop carries on. This is reactive error
   handling: a fixed rule for a known failure.
 
+Two more failures found while re-running the six questions:
+
+- **Repeated lookup** (`evidence/failure_repeated_lookup.txt`): Wikipedia's one-paragraph
+  summary for "University of Ghana" has no founding year, so the model looked up the same page
+  six times and hit `max_steps`. **Fix:** `wiki_lookup` falls back to the full article intro
+  when the summary is short, and the loop blocks repeated identical actions. Trace 3 now
+  finds 1948 and computes 2026 - 1948 = 78 with the calculator.
+- **Empty replies** (`evidence/failure_empty_replies.txt`): on the badly worded question the
+  model returned empty replies; these were added to the history and the model ended up
+  answering "No question provided". **Fix:** retry empty replies, skip them in the history,
+  and repeat the question in the corrective Observation. Trace 6 shows one empty reply,
+  recovered on the next step.
+
 ## 8. Which parts are deliberative and which are reactive? (30 sec)
 
 | Part | Type |
 |---|---|
 | The model's Thought (planning the next step) | Deliberative |
 | Parsing the reply and running the named tool | Reactive |
-| Format-error, unknown-tool and native-call handling | Reactive |
+| Format-error, unknown-tool, native-call, empty-reply and repeated-action handling | Reactive |
+| Rate-limit retry | Reactive |
 | The `max_steps` limit | Reactive (a safety rule) |
 
 ## 9. Closing line
