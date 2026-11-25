@@ -5,7 +5,7 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/list
   "tools": [
     {
       "name": "check_stock",
-      "description": "Look up a medicine by name (and optionally strength) in the pharmacy's stock.\n\nUse this for \"do we have X?\" or \"how many X are left?\" questions.\nitem: part of the medicine name, e.g. \"amoxicillin\". strength: e.g. \"500mg\"; leave\nempty to see every strength. Returns matching rows with item, strength, form,\nquantity (packs in stock), unit_price_ghs and expiry_date. An empty list means\nthe pharmacy does not stock it. quantity \"0\" means stocked but sold out.\n",
+      "description": "Look up a medicine by name (and optionally strength) in the pharmacy's stock.\n\nUse this for \"do we have X?\" or \"how many X are left?\" questions.\nFor \"what does it cost?\" questions use quote_price instead.\nitem: part of the medicine name, e.g. \"amoxicillin\". strength: e.g. \"500mg\"; leave\nempty to see every strength. Returns matching rows with item, strength, form,\nquantity (packs in stock), unit_price_ghs and expiry_date. An empty list means\nthe pharmacy does not stock it. quantity \"0\" means stocked but sold out.\n",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -112,7 +112,7 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/list
     },
     {
       "name": "quote_price",
-      "description": "Work out what `qty` packs of one item cost, WITHOUT selling anything.\n\nUse this for \"what do 2 packs of X cost?\" questions instead of doing the\narithmetic yourself. strength may be \"\" if the item has only one strength;\nif several strengths match, the result lists them so you can ask the user.\n",
+      "description": "Work out what `qty` packs of one item cost, WITHOUT selling anything.\n\nUse this for \"what do 2 packs of X cost?\" questions instead of doing the\narithmetic yourself. strength may be \"\" if you don't know it; if several\nstrengths or forms match, the result gives the total for each option.\n",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -166,7 +166,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/list
     }
   ]
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name check_stock --tool-arg item=amoxicillin --tool-arg strength=500mg
 {
   "content": [
@@ -189,7 +188,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call
   },
   "isError": false
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name search_items --tool-arg query=inhaler
 {
   "content": [
@@ -212,7 +210,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call
   },
   "isError": false
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name list_expiring --tool-arg days=30
 {
   "content": [
@@ -271,7 +268,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call
   },
   "isError": false
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name quote_price --tool-arg item=paracetamol --tool-arg strength=500mg --tool-arg qty=2
 {
   "content": [
@@ -282,7 +278,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call
   ],
   "isError": false
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name record_sale --tool-arg item=salbutamol --tool-arg strength=100mcg --tool-arg qty=99
 {
   "content": [
@@ -293,7 +288,6 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call
   ],
   "isError": false
 }
-
 $ npx @modelcontextprotocol/inspector --cli python server.py --method resources/read --uri stock://summary
 {
   "contents": [
@@ -304,4 +298,3 @@ $ npx @modelcontextprotocol/inspector --cli python server.py --method resources/
     }
   ]
 }
-
