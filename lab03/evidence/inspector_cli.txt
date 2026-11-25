@@ -1,0 +1,307 @@
+# MCP Inspector (CLI mode) against lab03/server.py
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/list
+{
+  "tools": [
+    {
+      "name": "check_stock",
+      "description": "Look up a medicine by name (and optionally strength) in the pharmacy's stock.\n\nUse this for \"do we have X?\" or \"how many X are left?\" questions.\nitem: part of the medicine name, e.g. \"amoxicillin\". strength: e.g. \"500mg\"; leave\nempty to see every strength. Returns matching rows with item, strength, form,\nquantity (packs in stock), unit_price_ghs and expiry_date. An empty list means\nthe pharmacy does not stock it. quantity \"0\" means stocked but sold out.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "strength": {
+            "default": "",
+            "title": "Strength",
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "title": "check_stockArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "check_stockOutput"
+      }
+    },
+    {
+      "name": "search_items",
+      "description": "Search the stock when you are not sure of the exact medicine name.\n\nMatches the query (case-insensitive) against item name, strength and form,\ne.g. \"syrup\", \"inhaler\", \"artemether\". Returns the matching stock rows.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_itemsArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "search_itemsOutput"
+      }
+    },
+    {
+      "name": "list_expiring",
+      "description": "List items that expire within the next `days` days, soonest first.\n\nAlso includes items that have ALREADY expired (days_left is negative); these must\nnot be sold. Each row has item, strength, quantity, expiry_date, days_left, expired.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "title": "list_expiringArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "list_expiringOutput"
+      }
+    },
+    {
+      "name": "quote_price",
+      "description": "Work out what `qty` packs of one item cost, WITHOUT selling anything.\n\nUse this for \"what do 2 packs of X cost?\" questions instead of doing the\narithmetic yourself. strength may be \"\" if the item has only one strength;\nif several strengths match, the result lists them so you can ask the user.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "strength": {
+            "title": "Strength",
+            "type": "string"
+          },
+          "qty": {
+            "title": "Qty",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "strength",
+          "qty"
+        ],
+        "title": "quote_priceArguments"
+      }
+    },
+    {
+      "name": "record_sale",
+      "description": "RECORD A SALE: permanently reduce the stock of one item by `qty` packs.\n\nThis changes the stock file, so only call it when the user clearly says a sale\nhas been made (e.g. \"record a sale of 2 packs of paracetamol 500mg\"). Never call\nit just to answer a question about price or availability.\nitem and strength must identify exactly one stock row (e.g. \"paracetamol\", \"500mg\").\nqty must be a whole number of packs, 1 or more.\nThe sale is refused, and nothing changes, if qty is not positive, the item is not\nfound or is ambiguous, the item has expired, or there is not enough stock.\nReturns ok (true/false) and a message to relay to the user.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "title": "Item",
+            "type": "string"
+          },
+          "strength": {
+            "title": "Strength",
+            "type": "string"
+          },
+          "qty": {
+            "title": "Qty",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item",
+          "strength",
+          "qty"
+        ],
+        "title": "record_saleArguments"
+      }
+    }
+  ]
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name check_stock --tool-arg item=amoxicillin --tool-arg strength=500mg
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Amoxicillin\",\n  \"strength\": \"500mg\",\n  \"form\": \"capsules (pack of 21)\",\n  \"quantity\": \"40\",\n  \"unit_price_ghs\": \"35.00\",\n  \"expiry_date\": \"2027-12-17\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "result": [
+      {
+        "item": "Amoxicillin",
+        "strength": "500mg",
+        "form": "capsules (pack of 21)",
+        "quantity": "40",
+        "unit_price_ghs": "35.00",
+        "expiry_date": "2027-12-17"
+      }
+    ]
+  },
+  "isError": false
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name search_items --tool-arg query=inhaler
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Salbutamol\",\n  \"strength\": \"100mcg\",\n  \"form\": \"inhaler\",\n  \"quantity\": \"14\",\n  \"unit_price_ghs\": \"45.00\",\n  \"expiry_date\": \"2027-04-21\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "result": [
+      {
+        "item": "Salbutamol",
+        "strength": "100mcg",
+        "form": "inhaler",
+        "quantity": "14",
+        "unit_price_ghs": "45.00",
+        "expiry_date": "2027-04-21"
+      }
+    ]
+  },
+  "isError": false
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name list_expiring --tool-arg days=30
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Hydrocortisone\",\n  \"strength\": \"1%\",\n  \"quantity\": \"22\",\n  \"expiry_date\": \"2026-11-17\",\n  \"days_left\": -8,\n  \"expired\": true\n}"
+    },
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Ciprofloxacin\",\n  \"strength\": \"500mg\",\n  \"quantity\": \"25\",\n  \"expiry_date\": \"2026-11-27\",\n  \"days_left\": 2,\n  \"expired\": false\n}"
+    },
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Paracetamol\",\n  \"strength\": \"120mg/5ml\",\n  \"quantity\": \"30\",\n  \"expiry_date\": \"2026-12-07\",\n  \"days_left\": 12,\n  \"expired\": false\n}"
+    },
+    {
+      "type": "text",
+      "text": "{\n  \"item\": \"Oral Rehydration Salts\",\n  \"strength\": \"20.5g\",\n  \"quantity\": \"200\",\n  \"expiry_date\": \"2026-12-12\",\n  \"days_left\": 17,\n  \"expired\": false\n}"
+    }
+  ],
+  "structuredContent": {
+    "result": [
+      {
+        "item": "Hydrocortisone",
+        "strength": "1%",
+        "quantity": "22",
+        "expiry_date": "2026-11-17",
+        "days_left": -8,
+        "expired": true
+      },
+      {
+        "item": "Ciprofloxacin",
+        "strength": "500mg",
+        "quantity": "25",
+        "expiry_date": "2026-11-27",
+        "days_left": 2,
+        "expired": false
+      },
+      {
+        "item": "Paracetamol",
+        "strength": "120mg/5ml",
+        "quantity": "30",
+        "expiry_date": "2026-12-07",
+        "days_left": 12,
+        "expired": false
+      },
+      {
+        "item": "Oral Rehydration Salts",
+        "strength": "20.5g",
+        "quantity": "200",
+        "expiry_date": "2026-12-12",
+        "days_left": 17,
+        "expired": false
+      }
+    ]
+  },
+  "isError": false
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name quote_price --tool-arg item=paracetamol --tool-arg strength=500mg --tool-arg qty=2
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": true,\n  \"item\": \"Paracetamol\",\n  \"strength\": \"500mg\",\n  \"qty\": 2,\n  \"unit_price_ghs\": 8.0,\n  \"total_ghs\": 16.0,\n  \"in_stock\": 150,\n  \"message\": \"2 x Paracetamol 500mg = GHS 16.00\"\n}"
+    }
+  ],
+  "isError": false
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method tools/call --tool-name record_sale --tool-arg item=salbutamol --tool-arg strength=100mcg --tool-arg qty=99
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"ok\": false,\n  \"message\": \"Sale refused: only 14 pack(s) of Salbutamol 100mcg in stock, but 99 were requested.\"\n}"
+    }
+  ],
+  "isError": false
+}
+
+$ npx @modelcontextprotocol/inspector --cli python server.py --method resources/read --uri stock://summary
+{
+  "contents": [
+    {
+      "uri": "stock://summary",
+      "mimeType": "text/plain",
+      "text": "Amoxicillin 500mg: 40 packs, GHS 35.00, expires 2027-12-17\nAmoxicillin 250mg: 12 packs, GHS 22.50, expires 2026-12-27\nParacetamol 500mg: 150 packs, GHS 8.00, expires 2028-07-04\nParacetamol 120mg/5ml: 30 packs, GHS 15.00, expires 2026-12-07\nIbuprofen 400mg: 60 packs, GHS 12.00, expires 2027-09-08\nArtemether-Lumefantrine 20/120mg: 45 packs, GHS 28.00, expires 2027-06-10\nArtemether-Lumefantrine 80/480mg: 8 packs, GHS 32.00, expires 2027-01-06\nMetformin 500mg: 70 packs, GHS 18.00, expires 2027-11-12\nAmlodipine 5mg: 55 packs, GHS 20.00, expires 2028-03-26\nAmlodipine 10mg: 0 packs, GHS 26.00, expires 2028-03-06\nOral Rehydration Salts 20.5g: 200 packs, GHS 2.50, expires 2026-12-12\nZinc Sulphate 20mg: 90 packs, GHS 6.00, expires 2027-03-12\nCiprofloxacin 500mg: 25 packs, GHS 24.00, expires 2026-11-27\nOmeprazole 20mg: 35 packs, GHS 19.00, expires 2027-08-19\nCetirizine 10mg: 80 packs, GHS 7.50, expires 2027-01-10\nVitamin C 500mg: 120 packs, GHS 10.00, expires 2028-10-12\nFerrous Sulphate 200mg: 65 packs, GHS 9.00, expires 2027-02-10\nFolic Acid 5mg: 50 packs, GHS 6.50, expires 2027-01-26\nSalbutamol 100mcg: 14 packs, GHS 45.00, expires 2027-04-21\nHydrocortisone 1%: 22 packs, GHS 14.00, expires 2026-11-17"
+    }
+  ]
+}
+

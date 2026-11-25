@@ -1,0 +1,13 @@
+diff --git a/lab03/data/pharmacy_stock.csv b/lab03/data/pharmacy_stock.csv
+index 6c3b1f3..b9e2c39 100644
+--- a/lab03/data/pharmacy_stock.csv
++++ b/lab03/data/pharmacy_stock.csv
+@@ -3,7 +3,7 @@ Amoxicillin,500mg,capsules (pack of 21),40,35.00,2027-12-17
+ Amoxicillin,250mg,capsules (pack of 21),12,22.50,2026-12-27
+ Paracetamol,500mg,tablets (pack of 24),150,8.00,2028-07-04
+ Paracetamol,120mg/5ml,syrup (100ml),30,15.00,2026-12-07
+-Ibuprofen,400mg,tablets (pack of 24),60,12.00,2027-09-08
++Ibuprofen,400mg,tablets (pack of 24),57,12.00,2027-09-08
+ Artemether-Lumefantrine,20/120mg,tablets (pack of 24),45,28.00,2027-06-10
+ Artemether-Lumefantrine,80/480mg,tablets (pack of 6),8,32.00,2027-01-06
+ Metformin,500mg,tablets (pack of 28),70,18.00,2027-11-12

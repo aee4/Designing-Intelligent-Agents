@@ -1,0 +1,6 @@
+{"timestamp": "2026-11-25T01:35:22", "tool": "check_stock", "arguments": {"item": "amoxicillin", "strength": "500mg"}, "result_summary": "1 row(s): Amoxicillin 500mg", "duration_ms": 0.67}
+{"timestamp": "2026-11-25T01:35:24", "tool": "list_expiring", "arguments": {"days": 60}, "result_summary": "7 row(s): Hydrocortisone 1%, Ciprofloxacin 500mg, Paracetamol 120mg/5ml ...", "duration_ms": 1.59}
+{"timestamp": "2026-11-25T01:35:26", "tool": "check_stock", "arguments": {"item": "paracetamol", "strength": ""}, "result_summary": "2 row(s): Paracetamol 500mg, Paracetamol 120mg/5ml", "duration_ms": 1.5}
+{"timestamp": "2026-11-25T01:35:27", "tool": "search_items", "arguments": {"query": "inhaler"}, "result_summary": "1 row(s): Salbutamol 100mcg", "duration_ms": 1.18}
+{"timestamp": "2026-11-25T01:35:29", "tool": "record_sale", "arguments": {"item": "ibuprofen", "strength": "400mg", "qty": 3}, "result_summary": "Sale recorded: 3 x Ibuprofen 400mg for GHS 36.00. 57 pack(s) left.", "duration_ms": 4.73}
+{"timestamp": "2026-11-25T01:35:30", "tool": "record_sale", "arguments": {"item": "Artemether-Lumefantrine", "strength": "80/480mg", "qty": 20}, "result_summary": "Sale refused: only 8 pack(s) of Artemether-Lumefantrine 80/480mg in stock, but 20 were requested.", "duration_ms": 17.32}

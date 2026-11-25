@@ -1,0 +1,24 @@
+Question: What would 3 packs of amoxicillin 500mg cost, and do we have enough in stock?
+Model: groq/openai/gpt-oss-20b
+Tools discovered from the MCP server: check_stock, list_expiring, quote_price, record_sale, search_items
+
+--- Step 1 ---
+Thought: Need to find the cost of 3 packs of amoxicillin 500mg.  
+Action: quote_price  
+Action Input: {"item":"amoxicillin","strength":"500mg","qty":3}
+Observation: {
+  "ok": true,
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "qty": 3,
+  "unit_price_ghs": 35.0,
+  "total_ghs": 105.0,
+  "in_stock": 40,
+  "message": "3 x Amoxicillin 500mg = GHS 105.00"
+}
+--- Step 2 ---
+Thought: The pharmacy has 40 packs of Amoxicillin 500 mg in stock, which is more than the 3 packs requested.  
+Action: finish  
+Action Input: 3 packs of Amoxicillin 500 mg cost GHS 105.00, and we have enough in stock.
+
+Final answer: 3 packs of Amoxicillin 500 mg cost GHS 105.00, and we have enough in stock.

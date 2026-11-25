@@ -1,0 +1,10 @@
+user: Do we have amoxicillin 500mg?
+assistant: tool_calls=[check_stock({'item': 'amoxicillin', 'strength': '500mg'})]
+tool: [{"item": "Amoxicillin", "strength": "500mg", "form": "capsules (pack of 21)", "quantity": "40", "unit_price_ghs": "35.00", "expiry_date": "2027-12-17"}]
+assistant: Yes, we have **Amoxicillin 500 mg** in stock.  
+- **Form:** Capsules (pack of 21)  
+- **Quantity:** 40 packs  
+- **Unit price:** GHS 35.00 per pack  
+- **Expiry date:** 17 Dec 2027  
+
+Let me know if you’d like to place an order or need anything else!
