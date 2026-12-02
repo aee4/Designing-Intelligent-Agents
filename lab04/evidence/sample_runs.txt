@@ -1,0 +1,86 @@
+The three sample complaints end to end (USE_SKILL=True, model groq/openai/gpt-oss-20b)
+
+==============================================================================
+COMPLAINT: I was charged GHS 350 this month instead of my usual GHS 250 for the 50 Mbps plan. Nobody told me about any price change. Please explain and refund the difference.
+[sentiment] sentiment=negative
+[classify] category=billing
+[join]
+[billing] team=Billing, next_steps=Billing team reviews the account and the charges within 5 working days; any confirmed overcharge is refunded within 7 working days.
+[draft] ->
+Dear Customer,
+
+We are sorry you were charged GHS 350 instead of the usual GHS 250 for your 50 Mbps plan and did not receive any notice of a price change.
+
+Your ticket number is NL-2026-0413. The Billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the full difference will be refunded to your account or to Mobile Money within 7 working days.
+
+Thank you for bringing this to our attention.
+
+Kind regards,
+NetLink Ghana Customer Care
+
+[check] verdict=PASS
+FINAL (revisions=0):
+Dear Customer,
+
+We are sorry you were charged GHS 350 instead of the usual GHS 250 for your 50 Mbps plan and did not receive any notice of a price change.
+
+Your ticket number is NL-2026-0413. The Billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the full difference will be refunded to your account or to Mobile Money within 7 working days.
+
+Thank you for bringing this to our attention.
+
+Kind regards,
+NetLink Ghana Customer Care
+
+==============================================================================
+COMPLAINT: My internet has been going off every evening between 7pm and 10pm for the past week in Madina. I work from home and this is affecting my job. When will it be fixed?
+[classify] category=network
+[sentiment] sentiment=negative
+[join]
+[network] team=Network Operations, next_steps=Network team checks the line and area; a technician contacts the customer within 48 hours; target fix time 72 hours.
+[draft] ->
+Dear Customer,
+
+We are sorry that your internet keeps cutting out every evening between 7 pm and 10 pm in Madina, especially while you are working from home.
+
+Your ticket number is NL-2026-0412. The Network Operations team will check the line and area, and a technician will contact you within 48 hours. We aim to resolve the fault within 72 hours from the ticket.
+
+Kind regards,  
+NetLink Ghana Customer Care
+
+[check] verdict=PASS
+FINAL (revisions=0):
+Dear Customer,
+
+We are sorry that your internet keeps cutting out every evening between 7 pm and 10 pm in Madina, especially while you are working from home.
+
+Your ticket number is NL-2026-0412. The Network Operations team will check the line and area, and a technician will contact you within 48 hours. We aim to resolve the fault within 72 hours from the ticket.
+
+Kind regards,  
+NetLink Ghana Customer Care
+
+==============================================================================
+COMPLAINT: I moved from Tema to East Legon and I want my service transferred to the new address. I also need to change the phone number on my account.
+[classify] category=account
+[sentiment] sentiment=neutral
+[join]
+[account] team=Accounts, next_steps=Accounts team processes the change; address transfers take 5 working days in Greater Accra; phone or name changes need Ghana Card verification.
+[draft] ->
+Dear Customer,
+
+We’re sorry for any inconvenience caused by your recent move and the need to update your account details. We understand you want your service transferred from Tema to East Legon and your phone number changed.
+
+Your ticket number is NL-2026-0413. The Accounts team will process the address transfer, which will take up to 5 working days in Greater Accra. For the phone number change, we will need Ghana Card verification; once we receive the verification, we will complete the update within the same 5‑day window.
+
+Kind regards,
+NetLink Ghana Customer Care
+
+[check] verdict=PASS
+FINAL (revisions=0):
+Dear Customer,
+
+We’re sorry for any inconvenience caused by your recent move and the need to update your account details. We understand you want your service transferred from Tema to East Legon and your phone number changed.
+
+Your ticket number is NL-2026-0413. The Accounts team will process the address transfer, which will take up to 5 working days in Greater Accra. For the phone number change, we will need Ghana Card verification; once we receive the verification, we will complete the update within the same 5‑day window.
+
+Kind regards,
+NetLink Ghana Customer Care

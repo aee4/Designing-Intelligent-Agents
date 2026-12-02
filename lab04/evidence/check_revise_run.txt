@@ -1,0 +1,29 @@
+Step 3: forced check failure. The draft prompt was temporarily weakened to:
+  "Reply to the customer in one short sentence. Do not apologise and do not mention any ticket or reference number."
+so check should FAIL and revise should fix the reply.
+
+COMPLAINT: My internet has been going off every evening between 7pm and 10pm for the past week in Madina. I work from home and this is affecting my job. When will it be fixed?
+[sentiment] sentiment=negative
+[classify] category=network
+[join]
+[network] team=Network Operations, next_steps=Network team checks the line and area; a technician contacts the customer within 48 hours; target fix time 72 hours.
+[draft] ->
+Our network team will investigate your line and area, and a technician will contact you within 48 hours, aiming to resolve the issue within 72 hours.
+
+[check] verdict=FAIL: missing apology and ticket number.
+[revise] ->
+Dear Customer,
+
+We are sorry that your internet has been cutting out every evening between 7 pm and 10 pm in Madina for the past week. Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to resolve the fault within 72 hours. If an engineer confirms three or more outages this week, you will receive a one‑time credit of 10 % of your monthly fee on your next bill.
+
+Kind regards,
+NetLink Ghana Customer Care
+
+[check] verdict=PASS
+FINAL (revisions=1):
+Dear Customer,
+
+We are sorry that your internet has been cutting out every evening between 7 pm and 10 pm in Madina for the past week. Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to resolve the fault within 72 hours. If an engineer confirms three or more outages this week, you will receive a one‑time credit of 10 % of your monthly fee on your next bill.
+
+Kind regards,
+NetLink Ghana Customer Care

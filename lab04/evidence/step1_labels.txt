@@ -1,0 +1,11 @@
+Step 1 checkpoint: classify and sentiment called directly (model groq/openai/gpt-oss-20b)
+
+- I was charged GHS 350 this month instead of my usual GHS 250 for the 50 Mbps plan. Nobody told me about any price change. Please explain and refund the difference.
+  category=billing  sentiment=negative
+
+- My internet has been going off every evening between 7pm and 10pm for the past week in Madina. I work from home and this is affecting my job. When will it be fixed?
+  category=network  sentiment=negative
+
+- I moved from Tema to East Legon and I want my service transferred to the new address. I also need to change the phone number on my account.
+  category=account  sentiment=neutral
+
