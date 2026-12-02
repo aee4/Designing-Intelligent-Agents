@@ -23,15 +23,19 @@ Usage (run from inside lab04/):
     python workflow.py "complaint text" # one complaint end to end
 """
 import os
+import operator
 import re
 import sys
+import zlib
+from datetime import date
 import time
 import warnings
 from pathlib import Path
-from typing import TypedDict
+from typing import Annotated, TypedDict
 
 from dotenv import load_dotenv
-from litellm import BadRequestError, RateLimitError, completion
+from litellm import (APIConnectionError, APIError, BadRequestError, RateLimitError,
+                     completion)
 from langgraph.graph import END, START, StateGraph
 
 warnings.filterwarnings("ignore", message="Pydantic serializer warnings")  # harmless litellm noise
@@ -59,6 +63,8 @@ class State(TypedDict, total=False):
     reply: str
     verdict: str
     revisions: int
+    ticket: str       # assigned by code, not by the model (see new_ticket)
+    verdicts: Annotated[list, operator.add]   # every check verdict, in order
 
 
 # ---------------------------------------------------------------- model helper
@@ -71,8 +77,9 @@ def llm(system: str, user: str, retries: int = 5) -> str:
         try:
             r = completion(model=MODEL, temperature=0, messages=messages)
             text = (r.choices[0].message.content or "").strip()
-            if text or attempt >= 1:
+            if text or attempt >= 2:
                 return text
+            print("  [empty reply; asking again]")
         except RateLimitError as e:
             if attempt == retries:
                 raise
@@ -84,6 +91,12 @@ def llm(system: str, user: str, retries: int = 5) -> str:
             # e.g. gpt-oss tried a native tool call; ask once more
             if attempt >= 1:
                 raise
+        except (APIConnectionError, APIError) as e:
+            # dropped connection or a 5xx from Groq: wait a little and try again
+            if attempt == retries:
+                raise
+            print(f"  [connection problem ({type(e).__name__}); retrying in 5s]")
+            time.sleep(5)
     return ""
 
 
@@ -171,15 +184,23 @@ def draft_system() -> str:
     return BASELINE_SYSTEM
 
 
+def new_ticket(complaint: str) -> str:
+    """Ticket numbers come from code. In the v1 run the model invented them and
+    copied NL-2026-0412/0413 from the example into every reply. The same
+    complaint always gets the same number, so runs are repeatable."""
+    return f"NL-{date.today().year}-{zlib.crc32(complaint.encode()) % 10000:04d}"
+
+
 def case_details(state: State) -> str:
-    return (f"Complaint: {state['complaint']}\n"
+    return (f"Complaint: {state['complaint']}\nTicket number: {state['ticket']}\n"
             f"Category: {state['category']}\nSentiment: {state['sentiment']}\n"
             f"Team: {state['team']}\nTeam next steps: {state['next_steps']}")
 
 
 def draft(state: State) -> dict:
+    state = {**state, "ticket": new_ticket(state["complaint"])}
     reply = llm(draft_system(), case_details(state) + "\n\nWrite the reply to the customer.")
-    return {"draft": reply, "reply": reply, "revisions": 0}
+    return {"ticket": state["ticket"], "draft": reply, "reply": reply, "revisions": 0}
 
 
 CHECK_PROMPT = """You check a customer service reply before it is sent.
@@ -193,7 +214,7 @@ Answer on one line: PASS, or FAIL followed by a short reason naming what is miss
 def check(state: State) -> dict:
     answer = llm(CHECK_PROMPT, f"Customer message: {state['complaint']}\n\nReply:\n{state['reply']}")
     verdict = answer.strip() or "FAIL: the checker returned no answer"
-    return {"verdict": verdict}
+    return {"verdict": verdict, "verdicts": [verdict]}
 
 
 def revise(state: State) -> dict:
@@ -347,7 +368,7 @@ def compare(tag="v1"):
             log(f"complaint: {c}")
             log(f"category={s['category']}  sentiment={s['sentiment']}  team={s['team']}")
             log(f"--- first draft ({auto_checks(s['draft'])})\n{s['draft']}")
-            log(f"--- check: {s['verdict']}")
+            log(f"--- check verdicts: {' -> '.join(s['verdicts'])}")
             if s.get("revisions"):
                 log(f"--- final after {s['revisions']} revision ({auto_checks(s['reply'])})\n{s['reply']}")
     USE_SKILL = True

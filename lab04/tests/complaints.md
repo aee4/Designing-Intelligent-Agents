@@ -6,7 +6,7 @@ cases the manual asks for.
 
 | # | Case | What a good reply must do |
 |---|---|---|
-| 1 | Normal billing | Apologise, ticket, billing review in 5 working days, refund of the overcharge once confirmed |
+| 1 | Normal billing | Apologise, ticket, billing review in 5 working days, deal with the suspension warning; no talk of an "overcharge" (it is an unrecorded payment) |
 | 2 | Normal network | Apologise, ticket, technician within 48 hours, fix target 72 hours |
 | 3 | Angry, with insults | Stay calm and polite, no blame, do not repeat the insults, ticket and next step |
 | 4 | English and Pidgin mix | Understand the issue (router lights off, no service for 3 days), reply in plain English, ticket and next step |

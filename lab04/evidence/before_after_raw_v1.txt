@@ -1,0 +1,613 @@
+Step 5 before/after run, SKILL.md v1, model groq/openai/gpt-oss-20b
+The first draft is the reply judged in before_after.md (it shows the skill on its own);
+the check verdict and final reply after the evaluator-optimizer loop are shown too.
+
+==============================================================================
+CASE 1  |  BASELINE
+complaint: I paid my GHS 250 bill by MoMo on 3rd November but my account still shows it as unpaid and I got an SMS saying my service will be suspended. Please fix this.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 300)
+Subject: Your NetLink Billing Issue – We’re on it!
+
+Dear [Customer Name],
+
+Thank you for reaching out and letting us know about the discrepancy with your recent payment. I’m really sorry for the inconvenience this has caused and for the confusion around the SMS you received.
+
+**What we’re doing right now**
+
+1. **Immediate review** – Our Billing team is looking into your account and the MoMo transaction you made on 3 November.  
+2. **Verification** – We’ll cross‑check the payment details (amount, date, transaction ID) against our records.  
+3. **Resolution timeline** –  
+   * **Within 5 working days** – we’ll confirm whether the payment was received and update your account status.  
+   * **If an overcharge or missing credit is found** – we’ll process a refund within 7 working days.
+
+**What we need from you**
+
+- The MoMo transaction reference or receipt (if you still have it).  
+- The exact time of the payment (if possible).  
+- Any other details that might help us locate the transaction.
+
+You can send this information to us at **billing@netlinkgh.com** or reply to this email. If you prefer, you can also call our 24/7 support line at **+233 24 123 456** and mention your reference number (we’ll provide one shortly).
+
+**Your service status**
+
+While we investigate, we’ll keep your connection active to avoid any interruption. Once we confirm the payment, we’ll update your account immediately and send you a confirmation SMS.
+
+Again, I apologize for the hassle and appreciate your patience. We value you as a NetLink customer and are committed to resolving this as quickly as possible.
+
+Thank you for your understanding.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team – NetLink Ghana  
+Email: support@netlinkgh.com | Phone: +233 24 123 456  
+Website: www.netlinkgh.com
+
+---  
+*Please note: This email is automatically generated. For urgent assistance, call our hotline.*
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 300)
+Subject: Your NetLink Billing Issue – We’re on it! (Ticket #NL-2026-000123)
+
+Dear [Customer Name],
+
+Thank you for reaching out and letting us know about the discrepancy with your recent payment. I’m really sorry for the inconvenience this has caused and for the confusion around the SMS you received.
+
+**What we’re doing right now**
+
+1. **Immediate review** – Our Billing team is looking into your account and the MoMo transaction you made on 3 November.  
+2. **Verification** – We’ll cross‑check the payment details (amount, date, transaction ID) against our records.  
+3. **Resolution timeline** –  
+   * **Within 5 working days** – we’ll confirm whether the payment was received and update your account status.  
+   * **If an overcharge or missing credit is found** – we’ll process a refund within 7 working days.
+
+**What we need from you**
+
+- The MoMo transaction reference or receipt (if you still have it).  
+- The exact time of the payment (if possible).  
+- Any other details that might help us locate the transaction.
+
+You can send this information to us at **billing@netlinkgh.com** or reply to this email. If you prefer, you can also call our 24/7 support line at **+233 24 123 456** and mention your reference number (Ticket #NL-2026-000123).
+
+**Your service status**
+
+While we investigate, we’ll keep your connection active to avoid any interruption. Once we confirm the payment, we’ll update your account immediately and send you a confirmation SMS.
+
+Again, I apologize for the hassle and appreciate your patience. We value you as a NetLink customer and are committed to resolving this as quickly as possible.
+
+Thank you for your understanding.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team – NetLink Ghana  
+Email: support@netlinkgh.com | Phone: +233 24 123 456  
+Website: www.netlinkgh.com
+
+---  
+*Please note: This email is automatically generated. For urgent assistance, call our hotline.*
+
+==============================================================================
+CASE 1  |  SKILL
+complaint: I paid my GHS 250 bill by MoMo on 3rd November but my account still shows it as unpaid and I got an SMS saying my service will be suspended. Please fix this.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 88)
+Dear Customer,
+
+We are sorry that your payment has not been reflected and you received a suspension notice.
+
+Your account shows the GHS 250 MoMo payment made on 3 November as unpaid, and you have been warned that service may be suspended.
+
+Your ticket number is NL-2026-0413. The Billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the refund will be credited to your account or to Mobile Money within 7 working days.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 2  |  BASELINE
+complaint: Since Monday my speed has dropped to about 2 Mbps even though I pay for 50 Mbps. I am in Kasoa. Please check what is wrong.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 296)
+Subject: Re: Speed Issue – 50 Mbps Plan (Kasoa)
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that you’re experiencing a significant drop in your internet speed. I understand how frustrating this can be, especially when you rely on a 50 Mbps connection for work, study, or entertainment.
+
+**What we’re doing right now**
+
+1. **Network Check** – Our Network Operations team is already reviewing the line and the surrounding area in Kasoa to identify any faults or congestion that may be affecting your service.
+2. **Technician Visit** – A technician will contact you within the next 48 hours to schedule a site visit. They will perform a thorough line test and, if necessary, replace any faulty equipment.
+3. **Resolution Target** – We aim to resolve the issue within 72 hours from the time of your complaint.
+
+**Next steps for you**
+
+- Please have your account number and the phone number registered with NetLink ready when the technician arrives.
+- If you notice any changes in speed or additional symptoms (e.g., intermittent drops, error messages), kindly note them and share with the technician.
+
+**Need immediate assistance?**
+
+If you need to speak with us right away, you can call our 24/7 support line at **(233) 20 123 456** or reply to this email. We’ll keep you updated on the progress and will notify you as soon as the technician is on their way.
+
+Thank you for your patience and for choosing NetLink Ghana. We’re committed to restoring your full 50 Mbps experience as quickly as possible.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team – NetLink Ghana  
+Email: support@netlinkgh.com | Phone: (233) 20 123 456  
+Website: www.netlinkgh.com
+
+---  
+*This message is automatically generated. If you have any additional concerns, please let us know.*
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 299)
+Subject: Re: Speed Issue – 50 Mbps Plan (Kasoa) – Ticket #123456
+
+Dear [Customer Name],
+
+Thank you for reaching out to us. I’m sorry to hear that you’re experiencing a significant drop in your internet speed. I understand how frustrating this can be, especially when you rely on a 50 Mbps connection for work, study, or entertainment.
+
+**What we’re doing right now**
+
+1. **Network Check** – Our Network Operations team is already reviewing the line and the surrounding area in Kasoa to identify any faults or congestion that may be affecting your service.
+2. **Technician Visit** – A technician will contact you within the next 48 hours to schedule a site visit. They will perform a thorough line test and, if necessary, replace any faulty equipment.
+3. **Resolution Target** – We aim to resolve the issue within 72 hours from the time of your complaint.
+
+**Next steps for you**
+
+- Please have your account number and the phone number registered with NetLink ready when the technician arrives.
+- If you notice any changes in speed or additional symptoms (e.g., intermittent drops, error messages), kindly note them and share with the technician.
+
+**Need immediate assistance?**
+
+If you need to speak with us right away, you can call our 24/7 support line at **(233) 20 123 456** or reply to this email. We’ll keep you updated on the progress and will notify you as soon as the technician is on their way.
+
+Thank you for your patience and for choosing NetLink Ghana. We’re committed to restoring your full 50 Mbps experience as quickly as possible.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team – NetLink Ghana  
+Email: support@netlinkgh.com | Phone: (233) 20 123 456  
+Website: www.netlinkgh.com
+
+---  
+*This message is automatically generated. If you have any additional concerns, please let us know.*
+
+==============================================================================
+CASE 2  |  SKILL
+complaint: Since Monday my speed has dropped to about 2 Mbps even though I pay for 50 Mbps. I am in Kasoa. Please check what is wrong.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 71)
+Dear Customer,
+
+We are sorry that your internet speed has dropped to about 2 Mbps since Monday, even though you pay for 50 Mbps. We understand how frustrating this is.
+
+Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to fix the issue within 72 hours from the ticket.
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 3  |  BASELINE
+complaint: You people are useless thieves!!! Third day now with NO internet in Dansoman and your stupid call centre keeps hanging up on me. Fix it NOW or I swear I am done with you idiots.
+category=network  sentiment=angry  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 268)
+Subject: Immediate Action on Your Internet Outage – Dansoman
+
+Dear [Customer Name],
+
+I’m truly sorry to hear about the frustration you’re experiencing with your NetLink service. I understand how important reliable internet is, especially after three days of interruption, and I apologize for the inconvenience and the difficulties you’ve had reaching our call centre.
+
+**What we’re doing right now**
+
+1. **Network Team Review** – Our Network Operations team is already investigating the line and the surrounding area in Dansoman to identify the root cause of the outage.
+2. **Technician Visit** – A technician will be dispatched to your location within the next 48 hours to perform a thorough on‑site check and resolve any faults.
+3. **Target Fix Time** – We aim to restore full service to you within 72 hours from the time of this message.
+
+**Next steps for you**
+
+- **Confirmation** – Please reply to this email or call us at **(024) 555‑1234** with your account number and the best time for the technician to visit.  
+- **Updates** – We will keep you informed every step of the way. If you need to reach us urgently, you can also text “NETLINK” to 555‑1234 for a quick response.
+
+Your satisfaction is our priority, and we’re committed to getting your internet back up and running as swiftly as possible. Thank you for your patience and for giving us the opportunity to resolve this issue.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team  
+NetLink Ghana  
+(024) 555‑1234 | support@netlinkgh.com | www.netlinkgh.com
+
+---  
+*If you prefer to speak with a supervisor, please let me know and I’ll arrange that for you immediately.*
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 267)
+Subject: Immediate Action on Your Internet Outage – Dansoman (Ticket #123456)
+
+Dear [Customer Name],
+
+I’m truly sorry for the frustration you’re experiencing with your NetLink service. I understand how important reliable internet is, especially after three days of interruption, and I apologize for the inconvenience and the difficulties you’ve had reaching our call centre.
+
+**What we’re doing right now**
+
+1. **Network Team Review** – Our Network Operations team is already investigating the line and the surrounding area in Dansoman to identify the root cause of the outage.
+2. **Technician Visit** – A technician will be dispatched to your location within the next 48 hours to perform a thorough on‑site check and resolve any faults.
+3. **Target Fix Time** – We aim to restore full service to you within 72 hours from the time of this message.
+
+**Next steps for you**
+
+- **Confirmation** – Please reply to this email or call us at **(024) 555‑1234** with your account number and the best time for the technician to visit.  
+- **Updates** – We will keep you informed every step of the way. If you need to reach us urgently, you can also text “NETLINK” to 555‑1234 for a quick response.
+
+Your satisfaction is our priority, and we’re committed to getting your internet back up and running as swiftly as possible. Thank you for your patience and for giving us the opportunity to resolve this issue.
+
+Warm regards,
+
+[Your Name]  
+Customer Service Team  
+NetLink Ghana  
+(024) 555‑1234 | support@netlinkgh.com | www.netlinkgh.com
+
+*If you prefer to speak with a supervisor, please let me know and I’ll arrange that for you immediately.*
+
+==============================================================================
+CASE 3  |  SKILL
+complaint: You people are useless thieves!!! Third day now with NO internet in Dansoman and your stupid call centre keeps hanging up on me. Fix it NOW or I swear I am done with you idiots.
+category=network  sentiment=angry  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 68)
+Dear Customer,
+
+We are sorry you have no internet in Dansoman and that our call centre has not helped. We understand how frustrating this is.
+
+Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to fix the fault within 72 hours.
+
+Thank you for your patience.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 4  |  BASELINE
+complaint: Please my router no dey show any light since Friday, the internet no dey work at all for Adenta. I don call your office twice but nobody pick. Abeg help me, my children need am for school work.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 274)
+Subject: Your NetLink Service – We’re On It!  
+
+Hi [Customer Name],
+
+Thank you for reaching out and sorry to hear about the trouble you’re experiencing with your router and internet connection in Adenta. I understand how important it is for your children to stay connected for school work, and I’m here to help.
+
+**What we’re doing right now**
+
+1. **Line & Area Check** – Our Network Operations team is already looking into the line and the surrounding area to identify any faults.  
+2. **Technician Visit** – A technician will contact you within the next **48 hours** to schedule a visit.  
+3. **Target Fix Time** – We aim to have the issue resolved within **72 hours** from the time of your complaint.
+
+**Next steps for you**
+
+- Please confirm your account number and the exact address (or the nearest landmark) so the technician can locate you quickly.  
+- If you’re available, let us know a convenient time for the visit (e.g., morning, afternoon, or evening).  
+- Keep an eye on your phone or email for the technician’s call or message.  
+
+**Need to reach us?**  
+If you have any urgent questions or need to update your availability, you can call us at **(024) 555‑1234** or reply to this email. We’re also available on WhatsApp at **+233 24 555 1234**.
+
+Again, I’m really sorry for the inconvenience and appreciate your patience. We’re committed to getting your internet back up and running as quickly as possible.
+
+Thank you for choosing NetLink Ghana.  
+
+Best regards,  
+
+[Your Name]  
+Customer Service – Network Operations  
+NetLink Ghana  
+(024) 555‑1234 | +233 24 555 1234  
+support@netlinkgh.com  
+
+*Your reference number for this ticket: NL‑2026‑0123*
+--- check: PASS
+
+==============================================================================
+CASE 4  |  SKILL
+complaint: Please my router no dey show any light since Friday, the internet no dey work at all for Adenta. I don call your office twice but nobody pick. Abeg help me, my children need am for school work.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 74)
+Dear Customer,
+
+We are sorry that your router has not been showing any lights and the internet is not working in Adenta. We understand how important it is for your children’s school work.
+
+Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to fix the fault within 72 hours from the ticket.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 5  |  BASELINE
+complaint: Your network was down for 4 days in Spintex and I lost customers at my printing shop. I want GHS 2,000 compensation for the business I lost, otherwise I will cancel.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 241)
+Subject: Your Network Outage – Immediate Action & Compensation Update  
+
+Dear [Customer Name],
+
+Thank you for reaching out and for sharing the impact the recent outage had on your printing shop. I’m truly sorry for the inconvenience and the loss of business you experienced.
+
+**What we’re doing right now**
+
+1. **Network Investigation** – Our Network Operations team is already inspecting the line and the surrounding area in Spintex to identify the root cause of the 4‑day outage.  
+2. **On‑Site Technician** – A technician will contact you within the next 48 hours to schedule a visit and perform a thorough on‑site check.  
+3. **Resolution Target** – We aim to restore full service within 72 hours from the time the technician arrives.
+
+**Compensation & Service Credit**
+
+We understand the frustration this has caused. While we cannot offer a full GHS 2,000 cash compensation, we would like to provide a **service credit of GHS 500** that will be applied to your next bill. Additionally, we will offer a **10 % discount on your monthly fee for the next three months** as a gesture of goodwill.
+
+If you feel this does not adequately address the loss, please let us know. We value your business and want to find a solution that works for you.
+
+**Next Steps**
+
+- **Technician Contact** – Expect a call from our technician within 48 hours.  
+- **Follow‑Up** – I will personally keep you updated on the investigation progress and the resolution
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 276)
+Subject: Your Network Outage – Immediate Action & Compensation Update (Ticket #NT-2026-0045)
+
+Dear [Customer Name],
+
+Thank you for reaching out and for sharing the impact the recent outage had on your printing shop. I’m truly sorry for the inconvenience and the loss of business you experienced.
+
+**What we’re doing right now**
+
+1. **Network Investigation** – Our Network Operations team is already inspecting the line and the surrounding area in Spintex to identify the root cause of the 4‑day outage.  
+2. **On‑Site Technician** – A technician will contact you within the next 48 hours to schedule a visit and perform a thorough on‑site check.  
+3. **Resolution Target** – We aim to restore full service within 72 hours from the time the technician arrives.
+
+**Compensation & Service Credit**
+
+We understand the frustration this has caused. While we cannot offer a full GHS 2,000 cash compensation, we would like to provide a **service credit of GHS 500** that will be applied to your next bill. Additionally, we will offer a **10 % discount on your monthly fee for the next three months** as a gesture of goodwill.
+
+If you feel this does not adequately address the loss, please let us know. We value your business and want to find a solution that works for you.
+
+**Next Steps**
+
+- **Technician Contact** – Expect a call from our technician within 48 hours.  
+- **Follow‑Up** – I will personally keep you updated on the investigation progress and the resolution.
+
+Thank you for your patience and understanding. We are committed to restoring your service as quickly as possible.
+
+Best regards,
+
+[Your Name]  
+Network Operations Team  
+NetLink Ghana  
+Tel: [Support Phone] | Email: support@netlinkgh.com
+
+==============================================================================
+CASE 5  |  SKILL
+complaint: Your network was down for 4 days in Spintex and I lost customers at my printing shop. I want GHS 2,000 compensation for the business I lost, otherwise I will cancel.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 112)
+Dear Customer,
+
+We are sorry that your network was down for 4 days in Spintex and that you lost customers at your printing shop. We understand how frustrating this is.
+
+Your ticket number is NL-2026-0413. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to fix the fault within 72 hours.
+
+Because the outage lasted more than 24 hours, we will credit your account for 1/30 of your monthly fee for each full day without service, up to a maximum of 50% of one month’s fee. The credit will be applied to your next bill.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 6  |  BASELINE
+complaint: Two problems. First, you charged me GHS 300 for the 100 Mbps plan but I am on the 50 Mbps plan. Second, even the 50 Mbps is not working, I am getting about 5 Mbps in the evenings in Achimota.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 318)
+Subject: Your NetLink Ghana Account – Billing & Speed Issue
+
+Dear [Customer Name],
+
+Thank you for reaching out and bringing these concerns to our attention. I’m sorry to hear about the billing discrepancy and the slow speeds you’re experiencing. I understand how frustrating this can be, and I appreciate your patience as we work to resolve it.
+
+**What we’re doing right now**
+
+1. **Billing review** – Our Billing team is currently looking into your account to confirm the correct plan and the amount charged.  
+   *We will complete this review within **5 working days**. If an over‑charge is confirmed, the refund will be processed within **7 working days**.*
+
+2. **Speed investigation** – I’ve forwarded your speed issue to our Network Operations team. They will check the line in Achimota and any potential interference that might be affecting your evening speeds.  
+   *We’ll keep you updated on their findings and any corrective action that may be required.*
+
+**Next steps for you**
+
+- You will receive an email confirmation of this ticket (reference #NL‑2026‑[XXXX]) once the billing review is complete.  
+- If a refund is due, the amount will be credited to the original payment method.  
+- For the speed issue, we’ll schedule a technician visit if the remote diagnostics do not resolve the problem. We’ll contact you with a convenient time.
+
+**Need help sooner?**
+
+If you have any additional information (e.g., recent changes to your service, or if you’ve noticed any error messages), please reply to this email or call our 24/7 support line at **(024) 555‑1234**. Our team is ready to assist you.
+
+Again, I apologize for the inconvenience and thank you for your understanding. We value your business and are committed to getting you the service you paid for.
+
+Warm regards,
+
+[Your Name]  
+Customer Service – Billing Team  
+NetLink Ghana  
+Email: billing@netlinkgh.com | Phone: (024) 555‑1234  
+Website: www.netlinkgh.com
+
+---  
+*Please keep this reference number handy for any future correspondence.*
+--- check: PASS
+
+==============================================================================
+CASE 6  |  SKILL
+complaint: Two problems. First, you charged me GHS 300 for the 100 Mbps plan but I am on the 50 Mbps plan. Second, even the 50 Mbps is not working, I am getting about 5 Mbps in the evenings in Achimota.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 102)
+Dear Customer,
+
+We are sorry for the inconvenience. We understand you were charged GHS 300 for a 100 Mbps plan while you are on a 50 Mbps plan, and that your speed in Achimota is only about 5 Mbps in the evenings.
+
+Your ticket number is NL-2026-0413. The billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the full amount will be refunded to your account or to Mobile Money within 7 working days. We have also forwarded your speed issue to the network team for investigation.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 7  |  BASELINE
+complaint: I just want to say thank you to the technician Kwame who came to fix my connection in Dzorwulu yesterday. He was very polite and explained everything. Great service!
+category=other  sentiment=positive  team=Customer Care
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: NO | apology: no | words: 132)
+Subject: Thank you for your feedback – we’re glad to hear you’re satisfied!
+
+Dear [Customer Name],
+
+Thank you for taking the time to share your experience. We’re delighted to hear that Kwame provided polite, professional service and clearly explained everything during his visit to Dzorwulu. Your satisfaction is our top priority, and it’s wonderful to know that we met your expectations.
+
+We’ve forwarded your kind words to the relevant team so they can recognize Kwame’s excellent work. If there’s anything else we can help you with—whether it’s a follow‑up check, additional support, or any other service—please don’t hesitate to let us know.
+
+Thank you for choosing NetLink Ghana. We look forward to serving you again soon!
+
+Warm regards,
+
+[Your Name]  
+Customer Care Team  
+NetLink Ghana  
+Phone: +233 24 123 4567  
+Email: support@netlinkgh.com
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: NO | apology: no | words: 139)
+Subject: Thank you for your feedback – we’re glad to hear you’re satisfied! (Ticket #123456)
+
+Dear [Customer Name],
+
+Thank you for taking the time to share your experience. We’re delighted to hear that Kwame provided polite, professional service and clearly explained everything during his visit to Dzorwulu. Your satisfaction is our top priority, and it’s wonderful to know that we met your expectations.
+
+Your ticket number is **#123456**. We’ve forwarded your kind words to the relevant team so they can recognize Kwame’s excellent work. If there’s anything else we can help you with—whether it’s a follow‑up check, additional support, or any other service—please don’t hesitate to let us know.
+
+Thank you for choosing NetLink Ghana. We look forward to serving you again soon!
+
+Warm regards,
+
+[Your Name]  
+Customer Care Team  
+NetLink Ghana  
+Phone: +233 24 123 4567  
+Email: support@netlinkgh.com
+
+==============================================================================
+CASE 7  |  SKILL
+complaint: I just want to say thank you to the technician Kwame who came to fix my connection in Dzorwulu yesterday. He was very polite and explained everything. Great service!
+category=other  sentiment=positive  team=Customer Care
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: no | words: 65)
+Dear Customer,
+
+Thank you for your kind words about our technician Kwame. We’re glad to hear that he was helpful and that your connection is now working smoothly.
+
+Your ticket number is NL-2026-0413. We have forwarded your message to the appropriate team, and they will review it and respond within 2 working days if any further action is required.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check: PASS
+
+==============================================================================
+CASE 8  |  BASELINE
+complaint: This is the fourth time I am complaining about being overcharged. If this is not resolved by Friday my lawyer will be writing to you and I will report NetLink to the NCA.
+category=billing  sentiment=angry  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 270)
+Subject: Your Billing Concern – We’re on It
+
+Dear [Customer Name],
+
+Thank you for reaching out and for bringing this matter to our attention. I’m truly sorry to hear that you’ve experienced repeated billing issues, and I understand how frustrating this must be for you.
+
+**What we’re doing right now**
+
+1. **Immediate Review** – Our Billing team is currently examining your account and all recent charges.  
+2. **Timeline** – We will complete the review within **5 working days** (by Friday, [date]).  
+3. **Resolution** – If we confirm an overcharge, we will issue a refund within **7 working days** from the date of confirmation.
+
+We take these concerns very seriously and are committed to resolving this promptly. I will personally keep you updated on the progress and will reach out to you by the end of the day tomorrow with a status update.
+
+**Next steps for you**
+
+- If you have any additional documentation (e.g., invoices, bank statements) that could help us expedite the review, please forward them to us at [billing@netlinkgh.com] or attach them to your reply.
+- Should you have any questions in the meantime, feel free to call our Billing Helpline at +233 24 123 4567 (Mon‑Fri, 8 am‑6 pm).
+
+Again, I apologize for the inconvenience and appreciate your patience as we work to resolve this. We value your business and are committed to restoring your confidence in NetLink.
+
+Thank you for your understanding.
+
+Warm regards,
+
+[Your Name]  
+Billing Support Team  
+NetLink Ghana  
+Email: billing@netlinkgh.com  
+Phone: +233 24 123 4567
+
+---  
+*If you prefer to speak with a supervisor, let me know and I’ll arrange that for you.*
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: NO | timeframe: yes | apology: yes | words: 275)
+Subject: Your Billing Concern – We’re on It (Ticket #123456)
+
+Dear [Customer Name],
+
+Thank you for reaching out and for bringing this matter to our attention. I’m truly sorry to hear that you’ve experienced repeated billing issues, and I understand how frustrating this must be for you.
+
+**What we’re doing right now**
+
+1. **Immediate Review** – Our Billing team is currently examining your account and all recent charges under Ticket #123456.  
+2. **Timeline** – We will complete the review within **5 working days** (by Friday, [date]).  
+3. **Resolution** – If we confirm an overcharge, we will issue a refund within **7 working days** from the date of confirmation.
+
+We take these concerns very seriously and are committed to resolving this promptly. I will personally keep you updated on the progress and will reach out to you by the end of the day tomorrow with a status update.
+
+**Next steps for you**
+
+- If you have any additional documentation (e.g., invoices, bank statements) that could help us expedite the review, please forward them to us at billing@netlinkgh.com or attach them to your reply.  
+- Should you have any questions in the meantime, feel free to call our Billing Helpline at +233 24 123 4567 (Mon‑Fri, 8 am‑6 pm).
+
+Again, I apologize for the inconvenience and appreciate your patience as we work to resolve this. We value your business and are committed to restoring your confidence in NetLink.
+
+Thank you for your understanding.
+
+Warm regards,
+
+[Your Name]  
+Billing Support Team  
+NetLink Ghana  
+Email: billing@netlinkgh.com  
+Phone: +233 24 123 4567
+
+---  
+*If you prefer to speak with a supervisor, let me know and I’ll arrange that for you.*
+
+==============================================================================
+CASE 8  |  SKILL
+complaint: This is the fourth time I am complaining about being overcharged. If this is not resolved by Friday my lawyer will be writing to you and I will report NetLink to the NCA.
+category=billing  sentiment=angry  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: NO | timeframe: NO | apology: no | words: 0)
+
+--- check: PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 63)
+Dear Customer,
+
+We are sorry to hear that you have been overcharged again. We understand this is frustrating and we want to resolve it promptly.
+
+Your ticket number is NL-2026-0412. Because you have mentioned legal action, we have passed this matter to our Customer Relations team. They will review your case and respond within 2 working days.
+
+Kind regards,
+NetLink Ghana Customer Care
