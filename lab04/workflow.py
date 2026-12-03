@@ -19,7 +19,9 @@ Usage (run from inside lab04/):
     python workflow.py graph            # Step 2: save the Mermaid graph
     python workflow.py samples          # Steps 2-4: the 3 samples end to end (skill on)
     python workflow.py forced-fail      # Step 3: weak draft prompt, so check fails and revise fixes it
-    python workflow.py compare [tag]    # Step 5: 8 test complaints, with and without the skill
+    python workflow.py compare [tag] [both|skill|baseline] [cases]
+                                        # Step 5: 8 test complaints, with and without the skill
+                                        # e.g. compare v2 skill 1-8
     python workflow.py "complaint text" # one complaint end to end
 """
 import os
@@ -352,15 +354,26 @@ def auto_checks(reply: str) -> str:
             f"words: {words}")
 
 
-def compare(tag="v1"):
-    """Step 5: each test complaint with the skill off (baseline) and on."""
+def compare(tag="v1", modes="both", cases=None):
+    """Step 5: each test complaint with the skill off (baseline) and/or on.
+    modes: both | skill | baseline. cases: e.g. "4-8" to run only some cases
+    (the file is saved after every case, so a rate-limit crash loses nothing)."""
     global USE_SKILL
+    uses = {"both": (False, True), "skill": (True,), "baseline": (False,)}[modes]
+    wanted = None
+    if cases:
+        a, _, b = cases.partition("-")
+        wanted = range(int(a), int(b or a) + 1)
     log = Log()
-    log(f"Step 5 before/after run, SKILL.md {tag}, model {MODEL}")
+    name = f"before_after_raw_{tag}.txt" + ("" if not cases else f".part{cases}")
+    log(f"Step 5 before/after run, SKILL.md {tag}, model {MODEL}, modes={modes}"
+        + (f", cases {cases}" if cases else ""))
     log("The first draft is the reply judged in before_after.md (it shows the skill on its own);")
-    log("the check verdict and final reply after the evaluator-optimizer loop are shown too.")
+    log("the check verdicts and the final reply after the evaluator-optimizer loop are shown too.")
     for i, c in enumerate(read_tests(), 1):
-        for use in (False, True):
+        if wanted and i not in wanted:
+            continue
+        for use in uses:
             USE_SKILL = use
             log("\n" + "=" * 78)
             log(f"CASE {i}  |  {'SKILL' if use else 'BASELINE'}")
@@ -371,8 +384,8 @@ def compare(tag="v1"):
             log(f"--- check verdicts: {' -> '.join(s['verdicts'])}")
             if s.get("revisions"):
                 log(f"--- final after {s['revisions']} revision ({auto_checks(s['reply'])})\n{s['reply']}")
+            log.save(name)
     USE_SKILL = True
-    log.save(f"before_after_raw_{tag}.txt")
 
 
 if __name__ == "__main__":
@@ -390,6 +403,6 @@ if __name__ == "__main__":
     elif args[0] == "forced-fail":
         forced_fail()
     elif args[0] == "compare":
-        compare(args[1] if len(args) > 1 else "v1")
+        compare(*(args[1:4] or ["v1"]))
     else:
         run(" ".join(args))

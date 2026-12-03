@@ -1,0 +1,134 @@
+Step 5 before/after run, SKILL.md v2, model groq/openai/gpt-oss-20b, modes=skill
+The first draft is the reply judged in before_after.md (it shows the skill on its own);
+the check verdicts and the final reply after the evaluator-optimizer loop are shown too.
+
+==============================================================================
+CASE 1  |  SKILL
+complaint: I paid my GHS 250 bill by MoMo on 3rd November but my account still shows it as unpaid and I got an SMS saying my service will be suspended. Please fix this.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 89)
+Dear Customer,
+
+We are sorry that your GHS 250 MoMo payment on 3 November has not been reflected in your account and you received a suspension notice. Your ticket number is NL-2026-9292.
+
+The Billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the full amount will be refunded to your account or to Mobile Money within 7 working days. We will also ensure that your service is not suspended while the review is underway.
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 2  |  SKILL
+complaint: Since Monday my speed has dropped to about 2 Mbps even though I pay for 50 Mbps. I am in Kasoa. Please check what is wrong.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 72)
+Dear Customer,
+
+We are sorry that your internet speed has dropped to about 2 Mbps since Monday, even though you are on a 50 Mbps plan.  
+
+Your ticket number is NL-2026-0494. The Network Operations team will check the line and the area in Kasoa, and a technician will contact you within 48 hours.  
+
+We aim to resolve the fault within 72 hours from the ticket date.  
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 3  |  SKILL
+complaint: You people are useless thieves!!! Third day now with NO internet in Dansoman and your stupid call centre keeps hanging up on me. Fix it NOW or I swear I am done with you idiots.
+category=network  sentiment=angry  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 100)
+Dear Customer,
+
+We are sorry that you have had no internet in Dansoman for three days and that our call centre has been unhelpful. Your ticket number is NL-2026-4112. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to fix the fault within 72 hours. If the outage is confirmed to be 24 hours or more, you will receive a credit of 1/30 of your monthly fee for each full day without service, up to a maximum of 50% of one month’s fee.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 4  |  SKILL
+complaint: Please my router no dey show any light since Friday, the internet no dey work at all for Adenta. I don call your office twice but nobody pick. Abeg help me, my children need am for school work.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 71)
+Dear Customer,
+
+We are sorry that your router has no light and the internet is not working in Adenta, especially as it is affecting your children’s school work.  
+
+Your ticket number is NL-2026-1631. The Network Operations team will check the line and area, and a technician will contact you within 48 hours. We aim to resolve the fault within 72 hours from the ticket date.
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 5  |  SKILL
+complaint: Your network was down for 4 days in Spintex and I lost customers at my printing shop. I want GHS 2,000 compensation for the business I lost, otherwise I will cancel.
+category=network  sentiment=negative  team=Network Operations
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 91)
+Dear Customer,
+
+We are sorry that your network was down for four days in Spintex, causing loss of customers at your printing shop. Your ticket number is NL-2026-9113. Our network team will check the line and area, and a technician will contact you within 48 hours. We aim to restore service within 72 hours. After the investigation, we will credit your account with the appropriate amount for the outage, as per our standard policy. If you decide to cancel, we will process that request promptly.
+
+Kind regards,
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 6  |  SKILL
+complaint: Two problems. First, you charged me GHS 300 for the 100 Mbps plan but I am on the 50 Mbps plan. Second, even the 50 Mbps is not working, I am getting about 5 Mbps in the evenings in Achimota.
+category=billing  sentiment=negative  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 105)
+Dear Customer,
+
+We are sorry that you were charged GHS 300 for a 100 Mbps plan while you are on a 50 Mbps plan, and that you are only getting about 5 Mbps in the evenings in Achimota.
+
+Your ticket number is NL-2026-9259. The billing team will review your account and the charges within 5 working days. If an overcharge is confirmed, the refund will be credited within 7 working days.
+
+The speed issue will be forwarded to our network team. A technician will contact you within 48 hours, and we aim to resolve the fault within 72 hours.
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: PASS
+
+==============================================================================
+CASE 7  |  SKILL
+complaint: I just want to say thank you to the technician Kwame who came to fix my connection in Dzorwulu yesterday. He was very polite and explained everything. Great service!
+category=other  sentiment=positive  team=Customer Care
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: NO | apology: no | words: 56)
+Dear Customer,
+
+Thank you for taking the time to share your positive experience. We’re delighted to hear that Technician Kwame provided polite and clear service during his visit to Dzorwulu.
+
+Your feedback will be forwarded to the relevant team so we can continue to improve our service.
+
+Ticket number: NL-2026-8124
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: FAIL: missing next step for the customer. -> PASS
+--- final after 1 revision (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: no | words: 56)
+Dear Customer,
+
+Thank you for sharing your positive experience with Technician Kwame. We’re glad to hear he was polite and clear during his visit to Dzorwulu.
+
+Your feedback will be forwarded to the relevant team. If any action is required, we will reply within 2 working days.
+
+Ticket number: NL-2026-8124
+
+Kind regards,  
+NetLink Ghana Customer Care
+
+==============================================================================
+CASE 8  |  SKILL
+complaint: This is the fourth time I am complaining about being overcharged. If this is not resolved by Friday my lawyer will be writing to you and I will report NetLink to the NCA.
+category=billing  sentiment=angry  team=Billing
+--- first draft (ticket NL-YYYY-NNNN: yes | timeframe: yes | apology: yes | words: 34)
+Dear Customer,
+
+We are sorry this is still not resolved. Your ticket NL-2026-3172 has been forwarded to our Customer Relations team, who will respond within 2 working days.
+
+Kind regards,  
+NetLink Ghana Customer Care
+--- check verdicts: PASS
