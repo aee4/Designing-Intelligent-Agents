@@ -1,0 +1,7 @@
+{
+  "_about": "Long-term memory: ONE preference per user, loaded into the prompt at the start of each session. Never store health, NHIS or identity details here (see notes.md).",
+  "users": {
+    "ama": {"preferred_language": "Twi"},
+    "kofi": {"preferred_language": "English"}
+  }
+}

@@ -1,0 +1,7 @@
+size=250 overlap=100 collection=clinic_250
+  appointments_and_visits.md     999 characters -> 7 chunks
+  lab_test_preparation.md       1011 characters -> 7 chunks
+  nhis.md                       1043 characters -> 7 chunks
+  opening_hours.md               900 characters -> 6 chunks
+  services.md                   1211 characters -> 8 chunks
+35 chunks stored

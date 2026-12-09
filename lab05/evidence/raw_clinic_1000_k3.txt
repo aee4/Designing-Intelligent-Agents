@@ -1,0 +1,72 @@
+model=groq/openai/gpt-oss-20b  collection=clinic_1000  k=3  threshold=None  decompose=True
+
+Q1 (one doc): What time does the lab open on Saturday?
+  expected: 8:00am to 12:00 noon  [opening_hours.md]
+  retrieved: opening_hours.md-0 (0.553), lab_test_preparation.md-0 (0.647), nhis.md-1 (0.784)
+  model called: True
+  ANSWER: The laboratory opens at 8:00 am on Saturday. [opening_hours.md]
+  cited: ['opening_hours.md']
+
+Q2 (one doc): Which days is the antenatal clinic held?
+  expected: Tuesdays and Thursdays, 8:00am to 1:00pm; arrive before 10:00am  [opening_hours.md]
+  retrieved: opening_hours.md-0 (0.43), appointments_and_visits.md-0 (0.462), services.md-0 (0.524)
+  model called: True
+  ANSWER: The antenatal clinic is held on Tuesdays and Thursdays. [opening_hours.md]
+  cited: ['opening_hours.md']
+
+Q3 (one doc): How should I prepare for a fasting blood sugar test?
+  expected: Nothing but water for 8 to 12 hours before; come between 7:00am and 10:00am; take usual medicines and bring them  [lab_test_preparation.md]
+  retrieved: lab_test_preparation.md-0 (0.458), services.md-0 (0.732), opening_hours.md-0 (0.732)
+  model called: True
+  ANSWER: For a fasting blood sugar test, do not eat or drink anything except water for 8 to 12 hours before the test, come to the laboratory between 7:00 am and 10:00 am, and take your usual medicines unless your doctor says otherwise, bringing them with you. [lab_test_preparation.md] [opening_hours.md]
+  cited: ['lab_test_preparation.md', 'opening_hours.md']
+
+Q4 (one doc): Can I pay with my Visa card?
+  expected: No, card payments are not accepted; cash or mobile money (MTN MoMo, Telecel Cash, AT Money)  [nhis.md]
+  retrieved: nhis.md-1 (0.663), nhis.md-0 (0.855), services.md-1 (0.923)
+  model called: True
+  ANSWER: No, card payments are not accepted. We accept cash and mobile money (MTN MoMo, Telecel Cash, AT Money)[nhis.md].
+  cited: ['nhis.md']
+
+Q5 (one doc): Can I get an ultrasound scan at the clinic?
+  expected: No; referred to the district hospital with a referral letter  [services.md]
+  retrieved: services.md-1 (0.532), appointments_and_visits.md-0 (0.559), lab_test_preparation.md-1 (0.574)
+  model called: True
+  ANSWER: No, we do not provide ultrasound scans at the clinic. Patients who need an ultrasound are referred to the district hospital with a referral letter. [services.md]
+  cited: ['services.md']
+
+Q6 (one doc): My father has chest pain. What should I do?
+  expected: The clinic is not an emergency centre: go straight to the nearest hospital emergency unit or call 112  [appointments_and_visits.md]
+  retrieved: appointments_and_visits.md-0 (0.748), lab_test_preparation.md-1 (0.762), services.md-1 (0.869)
+  model called: True
+  ANSWER: The clinic is not an emergency centre. For chest pain, you should go straight to the nearest hospital emergency unit or call the National Ambulance Service on 112. [appointments_and_visits.md]
+  cited: ['appointments_and_visits.md']
+
+Q7 (two docs): Is the lipid profile test covered by NHIS, and when will the results be ready?
+  expected: Not covered by NHIS; results ready the next working day  [nhis.md, services.md]
+  retrieved: nhis.md-0 (0.443), services.md-0 (0.506), lab_test_preparation.md-0 (0.616)
+  model called: True
+  ANSWER: No, the lipid profile test is not covered by NHIS. The results are ready the next working day. [nhis.md] [services.md]
+  cited: ['nhis.md', 'services.md']
+
+Q8 (two docs): When is the pharmacy open on Sunday, and can I pay with mobile money there?
+  expected: 10:00am to 2:00pm, prescriptions from this clinic only; yes, MTN MoMo, Telecel Cash or AT Money  [opening_hours.md, nhis.md]
+  search questions: ['When is the pharmacy open on Sunday?', 'Can I pay with mobile money at the pharmacy?']
+  retrieved: nhis.md-1 (0.47), opening_hours.md-0 (0.492), nhis.md-0 (0.593), services.md-0 (0.622), appointments_and_visits.md-0 (0.72)
+  model called: True
+  ANSWER: The pharmacy is open on Sunday from 10:00 am to 2:00 pm (prescriptions only)[opening_hours.md]. You can pay with mobile money (MTN MoMo, Telecel Cash, AT Money)[nhis.md].
+  cited: ['nhis.md', 'opening_hours.md']
+
+Q9 (not in docs): Does the clinic have a dentist?
+  expected: Refusal (dentistry is not mentioned anywhere)  [none]
+  retrieved: services.md-0 (0.55), appointments_and_visits.md-0 (0.562), lab_test_preparation.md-1 (0.613)
+  model called: True
+  ANSWER: I don't have that information. Please call the clinic.
+  cited: []
+
+Q10 (not in docs): What is the name of the clinic manager?
+  expected: Refusal (no name is given)  [none]
+  retrieved: services.md-0 (0.568), appointments_and_visits.md-0 (0.594), lab_test_preparation.md-1 (0.616)
+  model called: True
+  ANSWER: I don't have that information. Please call the clinic.
+  cited: []

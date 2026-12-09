@@ -1,0 +1,55 @@
+model=groq/openai/gpt-oss-20b  k=3  user=ama  long-term memory: preferred language = Twi
+
+PATIENT: What time does the lab open on Saturday?
+  retrieved: opening_hours.md-2 (0.395), opening_hours.md-0 (0.472), opening_hours.md-1 (0.5)
+ASSISTANT: Lab no Saturday no 8:00am. [opening_hours.md]
+
+PATIENT: What about Sunday?
+  rewritten for retrieval: What time does the lab open on Sunday?
+  retrieved: opening_hours.md-2 (0.388), opening_hours.md-0 (0.491), opening_hours.md-1 (0.501)
+ASSISTANT: Lab no da Sunday no. [opening_hours.md]
+
+PATIENT: Does the clinic have a dentist?
+  retrieved: appointments_and_visits.md-0 (0.502), services.md-0 (0.569), services.md-2 (0.605)
+ASSISTANT: I don't have that information. Please call the clinic.
+
+
+--- For comparison: 'What about Sunday?' retrieved WITHOUT rewriting ---
+#1  opening_hours.md-2  distance=0.762
+    to 12:00 noon.
+    
+    The clinic closes 30 minutes early on the last Friday of every month for staff training.
+#2  opening_hours.md-1  distance=0.774
+    only between 7:00am and 10:00am.
+    - Saturday: 8:00am to 12:00 noon.
+    - Sunday: closed.
+    
+    ## Pharmacy
+    - Monday to Friday: 7:30am to 7:00pm
+    - Saturday: 8:00am to 4:00pm
+    - Sunday: 10:00am to 2:00pm (prescriptions from this clinic only)
+    
+    ## Antenatal clinic
+    - Tuesdays and Thursdays, 8:00am to 1:00pm. Please arrive before 10:00am.
+    
+    ## Child welfare clinic (weighing and immunisation)
+    - Wednesdays, 8:00am to 12:00 noon.
+    
+    The clinic closes 30 minutes early on the last Friday of every month for staff
+#3  opening_hours.md-0  distance=0.807
+    # Asempa Community Clinic: Opening Hours
+    
+    All information in this document is fictional and for teaching only.
+    
+    ## Outpatient department (OPD)
+    - Monday to Friday: 7:30am to 6:00pm
+    - Saturday: 8:00am to 2:00pm
+    - Sunday and public holidays: closed. For emergencies, go to the nearest hospital emergency unit.
+    
+    ## Laboratory
+    - Monday to Friday: 7:00am to 5:00pm. Samples for fasting tests are taken only between 7:00am and 10:00am.
+    - Saturday: 8:00am to 12:00 noon.
+    - Sunday: closed.
+    
+    ## Pharmacy
+    -

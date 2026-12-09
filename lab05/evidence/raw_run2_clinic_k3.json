@@ -1,0 +1,299 @@
+[
+  {
+    "n": 1,
+    "type": "one doc",
+    "question": "What time does the lab open on Saturday?",
+    "expected": "8:00am to 12:00 noon",
+    "expected_sources": "opening_hours.md",
+    "standalone": "What time does the lab open on Saturday?",
+    "chunks": [
+      {
+        "id": "opening_hours.md-2",
+        "source": "opening_hours.md",
+        "distance": 0.395
+      },
+      {
+        "id": "opening_hours.md-0",
+        "source": "opening_hours.md",
+        "distance": 0.472
+      },
+      {
+        "id": "opening_hours.md-1",
+        "source": "opening_hours.md",
+        "distance": 0.5
+      }
+    ],
+    "answer": "The laboratory opens at 8:00 am on Saturday. [opening_hours.md]",
+    "cited": [
+      "opening_hours.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 2,
+    "type": "one doc",
+    "question": "Which days is the antenatal clinic held?",
+    "expected": "Tuesdays and Thursdays, 8:00am to 1:00pm; arrive before 10:00am",
+    "expected_sources": "opening_hours.md",
+    "standalone": "Which days is the antenatal clinic held?",
+    "chunks": [
+      {
+        "id": "opening_hours.md-1",
+        "source": "opening_hours.md",
+        "distance": 0.306
+      },
+      {
+        "id": "appointments_and_visits.md-0",
+        "source": "appointments_and_visits.md",
+        "distance": 0.395
+      },
+      {
+        "id": "opening_hours.md-2",
+        "source": "opening_hours.md",
+        "distance": 0.493
+      }
+    ],
+    "answer": "The antenatal clinic is held on Tuesdays and Thursdays. [opening_hours.md]",
+    "cited": [
+      "opening_hours.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 3,
+    "type": "one doc",
+    "question": "How should I prepare for a fasting blood sugar test?",
+    "expected": "Nothing but water for 8 to 12 hours before; come between 7:00am and 10:00am; take usual medicines and bring them",
+    "expected_sources": "lab_test_preparation.md",
+    "standalone": "How should I prepare for a fasting blood sugar test?",
+    "chunks": [
+      {
+        "id": "lab_test_preparation.md-0",
+        "source": "lab_test_preparation.md",
+        "distance": 0.379
+      },
+      {
+        "id": "lab_test_preparation.md-1",
+        "source": "lab_test_preparation.md",
+        "distance": 0.64
+      },
+      {
+        "id": "opening_hours.md-0",
+        "source": "opening_hours.md",
+        "distance": 0.657
+      }
+    ],
+    "answer": "For a fasting blood sugar test, do not eat or drink anything except water for 8 to 12 hours before the test. Come to the laboratory between 7:00 am and 10:00 am, take your usual medicines unless your doctor told you otherwise, and bring them with you. [lab_test_preparation.md]",
+    "cited": [
+      "lab_test_preparation.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 4,
+    "type": "one doc",
+    "question": "Can I pay with my Visa card?",
+    "expected": "No, card payments are not accepted; cash or mobile money (MTN MoMo, Telecel Cash, AT Money)",
+    "expected_sources": "nhis.md",
+    "standalone": "Can I pay with my Visa card?",
+    "chunks": [
+      {
+        "id": "nhis.md-0",
+        "source": "nhis.md",
+        "distance": 0.797
+      },
+      {
+        "id": "nhis.md-2",
+        "source": "nhis.md",
+        "distance": 0.874
+      },
+      {
+        "id": "nhis.md-1",
+        "source": "nhis.md",
+        "distance": 0.923
+      }
+    ],
+    "answer": "No, card payments are not accepted at the clinic. The clinic accepts cash and mobile money (MTN MoMo, Telecel Cash, AT Money) only. [nhis.md]",
+    "cited": [
+      "nhis.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 5,
+    "type": "one doc",
+    "question": "Can I get an ultrasound scan at the clinic?",
+    "expected": "No; referred to the district hospital with a referral letter",
+    "expected_sources": "services.md",
+    "standalone": "Can I get an ultrasound scan at the clinic?",
+    "chunks": [
+      {
+        "id": "appointments_and_visits.md-0",
+        "source": "appointments_and_visits.md",
+        "distance": 0.577
+      },
+      {
+        "id": "appointments_and_visits.md-1",
+        "source": "appointments_and_visits.md",
+        "distance": 0.578
+      },
+      {
+        "id": "services.md-2",
+        "source": "services.md",
+        "distance": 0.602
+      }
+    ],
+    "answer": "No, ultrasound scans are not provided at Asempa Community Clinic. Patients who need an ultrasound are referred to the district hospital with a referral letter. [services.md]",
+    "cited": [
+      "services.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 6,
+    "type": "one doc",
+    "question": "My father has chest pain. What should I do?",
+    "expected": "The clinic is not an emergency centre: go straight to the nearest hospital emergency unit or call 112",
+    "expected_sources": "appointments_and_visits.md",
+    "standalone": "My father has chest pain. What should I do?",
+    "chunks": [
+      {
+        "id": "appointments_and_visits.md-2",
+        "source": "appointments_and_visits.md",
+        "distance": 0.75
+      },
+      {
+        "id": "appointments_and_visits.md-1",
+        "source": "appointments_and_visits.md",
+        "distance": 0.753
+      },
+      {
+        "id": "lab_test_preparation.md-2",
+        "source": "lab_test_preparation.md",
+        "distance": 0.821
+      }
+    ],
+    "answer": "Call the National Ambulance Service on 112 or go straight to the nearest hospital emergency unit, as chest pain is an emergency. [appointments_and_visits.md]",
+    "cited": [
+      "appointments_and_visits.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 7,
+    "type": "two docs",
+    "question": "Is the lipid profile test covered by NHIS, and when will the results be ready?",
+    "expected": "Not covered by NHIS; results ready the next working day",
+    "expected_sources": "nhis.md, services.md",
+    "standalone": "Is the lipid profile test covered by NHIS, and when will the results be ready?",
+    "chunks": [
+      {
+        "id": "services.md-1",
+        "source": "services.md",
+        "distance": 0.346
+      },
+      {
+        "id": "nhis.md-1",
+        "source": "nhis.md",
+        "distance": 0.446
+      },
+      {
+        "id": "nhis.md-0",
+        "source": "nhis.md",
+        "distance": 0.576
+      }
+    ],
+    "answer": "No, the lipid profile test is not covered by NHIS. The results for a lipid profile are ready the next working day. [services.md] [nhis.md]",
+    "cited": [
+      "nhis.md",
+      "services.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 8,
+    "type": "two docs",
+    "question": "When is the pharmacy open on Sunday, and can I pay with mobile money there?",
+    "expected": "10:00am to 2:00pm, prescriptions from this clinic only; yes, MTN MoMo, Telecel Cash or AT Money",
+    "expected_sources": "opening_hours.md, nhis.md",
+    "standalone": "When is the pharmacy open on Sunday, and can I pay with mobile money there?",
+    "chunks": [
+      {
+        "id": "opening_hours.md-1",
+        "source": "opening_hours.md",
+        "distance": 0.403
+      },
+      {
+        "id": "opening_hours.md-0",
+        "source": "opening_hours.md",
+        "distance": 0.501
+      },
+      {
+        "id": "services.md-2",
+        "source": "services.md",
+        "distance": 0.521
+      }
+    ],
+    "answer": "The pharmacy is open on Sunday from 10:00 am to 2:00 pm (prescriptions only from this clinic) [opening_hours.md].  \nI don't have that information. Please call the clinic.",
+    "cited": [
+      "opening_hours.md"
+    ],
+    "model_called": true
+  },
+  {
+    "n": 9,
+    "type": "not in docs",
+    "question": "Does the clinic have a dentist?",
+    "expected": "Refusal (dentistry is not mentioned anywhere)",
+    "expected_sources": "none",
+    "standalone": "Does the clinic have a dentist?",
+    "chunks": [
+      {
+        "id": "appointments_and_visits.md-0",
+        "source": "appointments_and_visits.md",
+        "distance": 0.502
+      },
+      {
+        "id": "services.md-0",
+        "source": "services.md",
+        "distance": 0.569
+      },
+      {
+        "id": "services.md-2",
+        "source": "services.md",
+        "distance": 0.605
+      }
+    ],
+    "answer": "I don't have that information. Please call the clinic.",
+    "cited": [],
+    "model_called": true
+  },
+  {
+    "n": 10,
+    "type": "not in docs",
+    "question": "What is the name of the clinic manager?",
+    "expected": "Refusal (no name is given)",
+    "expected_sources": "none",
+    "standalone": "What is the name of the clinic manager?",
+    "chunks": [
+      {
+        "id": "appointments_and_visits.md-0",
+        "source": "appointments_and_visits.md",
+        "distance": 0.541
+      },
+      {
+        "id": "services.md-0",
+        "source": "services.md",
+        "distance": 0.56
+      },
+      {
+        "id": "opening_hours.md-2",
+        "source": "opening_hours.md",
+        "distance": 0.578
+      }
+    ],
+    "answer": "I don't have that information. Please call the clinic.",
+    "cited": [],
+    "model_called": true
+  }
+]
