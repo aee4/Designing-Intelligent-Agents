@@ -1,0 +1,94 @@
+Model: groq/openai/gpt-oss-20b, temperature 0, scenario 1
+
+--- turn 1
+patient: Hello, I'd like to book the diabetes clinic next week. My number is 024 123 4567, date of birth 1968-03-12.
+  [Action ] find_patient({"date_of_birth": "1968-03-12", "phone": "024 123 4567"})
+  [Percept] [{"id": "P-0412", "name": "Akosua Mensah", "phone": "0241234567", "date_of_birth": "1968-03-12"}]
+  [Action ] check_availability({"date_from": "2026-12-21", "date_to": "2026-12-27", "department": "diabetes"})
+  [Percept] []
+agent: I’m sorry, but there are no available slots for the diabetes clinic between 21?Dec?2026 and 27?Dec?2026. Would you like me to check another department or a different date range?
+
+--- turn 2
+patient: Tuesday 9:30 please.
+  [Action ] check_availability({"date_from": "2026-12-19", "date_to": "2026-12-19", "department": "diabetes"})
+  [Percept] []
+agent: I’ve checked the diabetes clinic for 19?Dec?2026 at 9:30?am and there are no open appointments. Would you like to try a different time on that day, or perhaps a slot on 21?Dec?2026 or later?
+
+--- turn 3
+patient: Thank you!
+  [Action ] handoff_to_human({"conversation_id": "C-2001", "summary": "Patient Akosua Mensah (0241234567, DOB 1968-03-12) requested a diabetes clinic appointment on 19 Dec 2026 at 9:30 but no slots available. No further action taken."})
+  [Percept] {"status": "queued", "conversation_id": "C-2001", "queue_position": 2, "summary": "Patient Akosua Mensah (0241234567, DOB 1968-03-12) requested a diabetes clinic appointment on 19 Dec 2026 at 9:30 but no slots available. No further action taken."}
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm.set_verbose=True'.
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\llms\openai_like\chat\handler.py", line 367, in completion
+    response = client.post(
+        api_base, headers=headers, data=json.dumps(data)
+    )
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\llms\custom_httpx\http_handler.py", line 527, in post
+    raise e
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\llms\custom_httpx\http_handler.py", line 507, in post
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\httpx\_models.py", line 763, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.groq.com/openai/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\main.py", line 1556, in completion
+    response = groq_chat_completions.completion(
+        model=model,
+    ...<15 lines>...
+        encoding=encoding,
+    )
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\llms\groq\chat\handler.py", line 55, in completion
+    return super().completion(
+           ~~~~~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<18 lines>...
+        fake_stream=fake_stream,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\llms\openai_like\chat\handler.py", line 373, in completion
+    raise OpenAILikeError(
+    ...<2 lines>...
+    )
+litellm.llms.openai_like.common_utils.OpenAILikeError: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7t2cg8zedab723tkmen72t3` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6608, Requested 1837. Please try again in 3.3375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\School\Intelligent aGENTS\Designing-Intelligent-Agents\lab06\stretch_function_calling.py", line 141, in <module>
+    calls = run(n)
+  File "C:\Users\lenovo\Desktop\School\Intelligent aGENTS\Designing-Intelligent-Agents\lab06\stretch_function_calling.py", line 87, in run
+    resp = completion(model=MODEL, messages=messages, tools=tools, temperature=0)
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\utils.py", line 987, in wrapper
+    raise e
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\utils.py", line 868, in wrapper
+    result = original_function(*args, **kwargs)
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\main.py", line 3012, in completion
+    raise exception_type(
+          ~~~~~~~~~~~~~~^
+        model=model,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        extra_kwargs=kwargs,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 2146, in exception_type
+    raise e
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python313\Lib\site-packages\litellm\litellm_core_utils\exception_mapping_utils.py", line 380, in exception_type
+    raise RateLimitError(
+    ...<5 lines>...
+    )
+litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m7t2cg8zedab723tkmen72t3` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6608, Requested 1837. Please try again in 3.3375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+

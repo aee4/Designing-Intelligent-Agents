@@ -1,0 +1,28 @@
+
+==============================================================================
+Scenario 1: normal booking   (goal G1: patient has a confirmed appointment)
+==============================================================================
+ 1. [Percept] patient message: "Hello, I'd like to book the diabetes clinic next week. My number is 024 123 4567, date of birth 1968-03-12."
+ 2. [Goal   ] G31 check the message for emergency symptoms
+ 3. [Other  ] red-flag rule: none found -> continue booking
+ 4. [Goal   ] G11 identify the patient
+ 5. [Action ] find_patient(phone='024 123 4567', date_of_birth='1968-03-12')
+ 6. [Percept] result: [{"id": "P-0412", "name": "Akosua Mensah", "phone": "0241234567", "date_of_birth": "1968-03-12"}]
+ 7. [Goal   ] G12 need understood: department='Diabetes clinic', dates=next week (2026-12-21 to 2026-12-27)
+ 8. [Goal   ] G13 find a suitable slot
+ 9. [Action ] check_availability(department='Diabetes clinic', date_from='2026-12-21', date_to='2026-12-27')
+10. [Percept] result: [{"slot_id": "S-DIA-1222-0930", "doctor": "Dr. Owusu", "department": "Diabetes clinic", "start": "2026-12-22 09:30"}, {"slot_id": "S-DIA-1224-1000", "doctor": "Dr. Owusu", "department": "Diabetes clinic", "start": "2026-12-24 10:00"}, {"slot_id": "S-DIA-1224-1100", "doctor": "Dr. Asante", "department": "Diabetes clinic", "start": "2026-12-24 11:00"}]
+11. [Action ] send_message(conversation_id='C-1001', text='I can offer: (1) 2026-12-22 09:30 with Dr. Owusu; (2) 2026-12-24 10:00 with Dr. Owusu; (3) 2026-12-24 11:00 with Dr. Asante. Which one suits you?')
+12. [Percept] result: {"status": "sent"}
+13. [Percept] patient message: 'Tuesday 9:30 please' -> S-DIA-1222-0930
+14. [Goal   ] G141 record the booking without double-booking
+15. [Action ] book_slot(patient_id='P-0412', slot_id='S-DIA-1222-0930')
+16. [Percept] result: {"status": "confirmed", "appointment_id": "A-0001", "start": "2026-12-22 09:30", "department": "Diabetes clinic", "doctor": "Dr. Owusu"}
+17. [Goal   ] G142 patient receives confirmation
+18. [Action ] send_confirmation(patient_id='P-0412', appointment_id='A-0001')
+19. [Percept] result: {"status": "sent", "to": "0241234567"}
+20. [Action ] send_message(conversation_id='C-1001', text='Booked: Diabetes clinic, 2026-12-22 09:30 with Dr. Owusu (ref A-0001). An SMS is on its way.')
+21. [Percept] result: {"status": "sent"}
+------------------------------------------------------------------------------
+SMS sent: Polyclinic: your Diabetes clinic appointment is on 2026-12-22 09:30 with Dr. Owusu. Ref A-0001. Please bring your clinic card and any medicines you take.
+GOAL G1 REACHED: {"scenario": "1 normal booking", "goal_reached": true, "appointment": "A-0001", "slot": "2026-12-22 09:30", "steps": 21, "slot_now_booked": true, "appointments_stored": 1}

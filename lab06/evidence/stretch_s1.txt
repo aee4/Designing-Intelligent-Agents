@@ -1,0 +1,46 @@
+Model: groq/openai/gpt-oss-20b, temperature 0, scenario 1
+
+--- turn 1
+patient: Hello, I'd like to book the diabetes clinic next week. My number is 024 123 4567, date of birth 1968-03-12.
+  [Action ] find_patient({"date_of_birth": "1968-03-12", "phone": "024 123 4567"})
+  [Percept] [{"id": "P-0412", "name": "Akosua Mensah", "phone": "0241234567", "date_of_birth": "1968-03-12"}]
+
+  [Action ] check_availability({"date_from": "2026-12-21", "date_to": "2026-12-27", "department": "Diabetes clinic"})
+  [Percept] [{"slot_id": "S-DIA-1222-0930", "doctor": "Dr. Owusu", "department": "Diabetes clinic", "start": "2026-12-22 09:30"}, {"slot_id": "S-DIA-1224-1000", "doctor": "Dr. Owusu", "department": "Diabetes clinic", "start": "2026-12-24 10:00"}, {"slot_id": "S-DIA-1224-1100", "doctor": "Dr. Asante", "department": "Diabetes clinic", "start": "2026-12-24 11:00"}]
+agent: Here are the free slots for the Diabetes clinic next week:
+
+| Slot ID | Doctor | Date & Time |
+|---------|--------|-------------|
+| S-DIA-1222-0930 | Dr. Owusu | 2026‑12‑22 09:30 |
+| S-DIA-1224-1000 | Dr. Owusu | 2026‑12‑24 10:00 |
+| S-DIA-1224-1100 | Dr. Asante | 2026‑12‑24 11:00 |
+
+Which slot would you like to book?
+
+--- turn 2
+patient: Tuesday 9:30 please.
+
+  [Action ] book_slot({"patient_id": "P-0412", "slot_id": "S-DIA-1222-0930"})
+  [Percept] {"status": "confirmed", "appointment_id": "A-0001", "start": "2026-12-22 09:30", "department": "Diabetes clinic", "doctor": "Dr. Owusu"}
+  [Action ] send_confirmation({"appointment_id": "A-0001", "patient_id": "P-0412"})
+  [Percept] {"status": "sent", "to": "0241234567"}
+agent: ✅ Your appointment is confirmed.
+
+**Diabetes Clinic – Dr. Owusu**  
+📅 22 Dec 2026, 09:30 am  
+📞 Phone: 024 123 4567
+
+Please bring your latest blood‑glucose reports and any medication list.  
+If you need to reschedule or cancel, let me know. Have a great day!
+
+--- turn 3
+patient: Thank you!
+agent: You’re all set! If you need anything else, just let me know. Have a great day!
+
+CHECK Scenario 1
+  tool calls: ['find_patient', 'check_availability', 'book_slot', 'send_confirmation']
+  expected order ['find_patient', 'check_availability', 'book_slot', 'send_confirmation'] followed: True
+  booked before the patient chose: False
+  booked the slot the patient chose (Tue 09:30): True
+  appointments stored: 1
+(The run hit two Groq connection errors; call_model waited 15 s and retried each time.)
